@@ -31,6 +31,7 @@ button:disabled{cursor:not-allowed}
 .oculto{display:none!important}
 .menu{display:flex;gap:22px;margin-left:10px}
 .menu a{color:#eed7e8;text-decoration:none;font-weight:600;white-space:nowrap}.menu a:hover{color:#fff}
+.fala .positiva{display:flex;align-items:center;gap:7px;letter-spacing:0;font-size:16px;color:var(--jade)}
 .aberto{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--jade)}
 .aberto::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 .capa .aberto{display:none}
@@ -403,6 +404,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     if (x.jogo === 'Murder Mystery 2') { const s = normal(x.secao + ' ' + x.nome); return (Object.entries(ARTES).find(([k]) => s.includes(k)) || [0, ['adaga', '#5a3a72']])[1]; }
     return ['presente', '#7b2f6b'];
   }
+  // Avaliações recebidas como vendedora em outra plataforma, conferidas em 28/12/2026: 89 no total, 88 positivas e 1 neutra.
+  const OUTRAS = { total: 89, positivas: 88, textos: [{"quando": "12/2026", "texto": "Entrega absurda de rápida! Entregue tudo certinho também, comprem sem medo"}, {"quando": "12/2026", "texto": "Vendedora confiável!! Foi muito rápida e educada e super atenciosa! Recomendooo"}, {"quando": "12/2026", "texto": "ótima experiência, vendedor(a) extremamente atenciosa e a entrega foi muito rápida!!"}, {"quando": "12/2026", "texto": "Melhor lugar pra se comprar"}, {"quando": "10/2026", "texto": "Incrível!! Entrega muito rápida"}, {"quando": "08/2026", "texto": "Produto entregue direitinho e rápido 💗 preços ótimos!"}, {"quando": "06/2026", "texto": "A venda foi praticamente imediataa. vale muito a pena a compra e a vendedora é de confiança!!"}, {"quando": "06/2026", "texto": "Fiquei muito satisfeita, ótimo atendimento 🩷"}, {"quando": "05/2026", "texto": "Extremamente rápida na entrega e super simpática😻"}, {"quando": "01/2026", "texto": "Eu amei! O preço super em conta, vendedora atenciosa e rápida, com certeza vou voltar 🩷"}, {"quando": "01/2026", "texto": "Vendedora muito prática e educada vou voltar mais vezes"}, {"quando": "08/2025", "texto": "Muito rápida e gentil. Preço justo e entregou pets com mutação. Foi ótimo fazer negócio!"}, {"quando": "08/2025", "texto": "Comprei e entregou em menos de 2 minutos juro"}, {"quando": "07/2025", "texto": "Podem comprar, super confiável, mandei os meus pets e ela me devolveu na mesma da hora, excelente pessoa."}, {"quando": "07/2025", "texto": "Assino embaixo, super educada, paciente, a entrega é imediato, eu amei fazer negócios com ela"}, {"quando": "07/2025", "texto": "Entregou tudo certinho, recomendo demais, podem comprar 🫶🏻🥰"}, {"quando": "06/2025", "texto": "ganhei ate um brinde ! amei muito,super rapida"}] };
   const NOMES = { ff: 'Free Fire', robux: 'Robux', stream: 'Streaming', outros: 'Outros' };
 
   let loja = null, texto = '', itens = [], porNome = {};
@@ -487,7 +490,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     const real = vendidos.length >= 4;
     // Sem vendas suficientes, a seção não se chama "Mais vendidos".
     const extras = itens.filter((x) => tem(x) && !vendidos.includes(x) && (x.de || x.foto));
-    const l = (real ? vendidos : [...vendidos, ...extras]).slice(0, 10);
+    const amostra = [...new Set(itens.map((x) => x.jogo + x.secao))].map((g) => itens.find((x) => x.jogo + x.secao === g && tem(x))).filter((x) => x && !vendidos.includes(x) && !extras.includes(x));
+    const l = (real ? vendidos : [...vendidos, ...extras, ...amostra]).slice(0, 10);
     $('#destaques').classList.toggle('oculto', l.length < 3);
     $('#destaques-titulo').textContent = real ? 'Mais vendidos' : 'Destaques da loja';
     const t = $('#trilho-destaques'), onde = t.scrollLeft; t.innerHTML = l.map((x) => cartao(x, 'd').replace('<li ', '<div ').replace(/<\/li>$/, '</div>')).join(''); t.scrollLeft = onde;
@@ -530,11 +534,14 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     if (h.length) $('#rodape-horario').innerHTML = h.map(esc).join('<br>');
     $('#d-horario').classList.toggle('oculto', !h.length);
     $('#horario').innerHTML = h.map(esc).join('<br>') + '<br>Pedidos feitos fora desse horário são entregues quando a equipe voltar.';
-    const a = loja.avaliacoes || {}, t = a.textos || [], media = String(a.media).replace('.', ',');
-    const nota = `Nota ${media} de 5, em ${a.total} ${a.total === 1 ? 'avaliação' : 'avaliações'} no Discord`;
-    $('#clientes').classList.toggle('oculto', !t.length); $('#capa-nota').classList.toggle('oculto', !t.length);
+    const a = loja.avaliacoes || {}, total = OUTRAS.total + (a.total || 0), boas = OUTRAS.positivas + (a.positivas || 0);
+    const nota = `${total} avaliações de clientes, ${boas === total ? 100 : Math.min(99, Math.round(boas / total * 100))}% positivas`;
+    // Intercala as mais novas do Discord com as outras.
+    const d = a.textos || [], t = [];
+    for (let i = 0; i < Math.max(d.length, OUTRAS.textos.length); i++) { if (d[i]) t.push(d[i]); if (OUTRAS.textos[i]) t.push(OUTRAS.textos[i]); }
+    $('#clientes').classList.remove('oculto'); $('#capa-nota').classList.remove('oculto');
     $('#capa-nota').textContent = nota; $('#media').textContent = nota;
-    $('#falas').innerHTML = t.map((x) => `<blockquote class="fala">“${esc(x.texto)}”<span aria-label="${x.estrelas} de 5 estrelas">${'★'.repeat(x.estrelas)}</span></blockquote>`).join('');
+    $('#falas').innerHTML = t.map((x) => `<blockquote class="fala">“${esc(x.texto)}”${x.estrelas ? `<span aria-label="${x.estrelas} de 5 estrelas">${'★'.repeat(x.estrelas)}</span>` : `<span class="positiva"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9z M7 11l4-7c2 0 2.6 1.4 2.2 3L12.500 10H18a2 2 0 0 1 2 2.400l-1.300 6A2 2 0 0 1 16.700 20H7"/></svg>Positiva, ${x.quando}</span>`}</blockquote>`).join('');
   }
 
   // Redesenhar não pode tirar o foco de quem usa o teclado.
