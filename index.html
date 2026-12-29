@@ -3,240 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayumi Store · Itens de Roblox e Free Fire</title>
-<meta name="description" content="Murder Mystery 2, Adopt Me, Robux, diamantes de Free Fire, streaming e mais. Pague com Pix e receba com acompanhamento no Discord.">
+<title>Mayumi Store: itens de Roblox, Robux e Free Fire</title>
+<meta name="description" content="Murder Mystery 2, Adopt Me, Robux e diamantes de Free Fire. Monte o pedido aqui, pague com Pix e receba com acompanhamento no Discord.">
 <meta property="og:title" content="Mayumi Store">
 <meta property="og:description" content="Itens de Roblox, Robux e Free Fire com Pix automático.">
-<meta name="theme-color" content="#12040e">
+<meta property="og:image" content="https://mayumi-store.github.io/mayumi-store/img/compartilhar.webp">
+<meta name="theme-color" content="#241024">
 <link rel="icon" href="img/logo.webp">
+<link rel="preload" as="image" href="img/capa.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,600;0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#12040e;--card:#1f0618;--card2:#170411;--linha:#4a1838;--linha2:#6b2a55;--rosa:#ff40a0;--rosa-claro:#ffaad6;--ouro:#ecba82;--texto:#fbeaf3;--suave:#d9b8ca;--fraco:#b996ad;--verde:#9fe3b8}
+:root{--noite:#241024;--ameixa:#2e1030;--ameixa2:#3d1840;--fio:#5a3158;--cetim:#f4a9cb;--marfim:#fdf0ea;--lilas:#d5b6d3;--ouro:#e3bb74;--jade:#a5dcb9;--topo:68px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--texto);font-family:Inter,system-ui,sans-serif;line-height:1.5}
-a{color:var(--rosa-claro)}
-button{font-family:inherit;cursor:pointer;color:inherit}
-button:disabled{cursor:not-allowed;opacity:.4}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
-.titulo{font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;color:#fff}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:24px;font-weight:800;text-decoration:none;border:2px solid var(--rosa);background:var(--rosa);color:#fff;font-size:15px}
-.btn.vazado{background:transparent}
-.selo{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:800;background:var(--ouro);color:#34081f}
-.tag{display:inline-block;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:600;background:#34102a;color:#f3d3e4}
-/* topo */
-header{position:sticky;top:0;z-index:10;background:rgba(18,4,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:22px}
-.marca img{width:44px;height:44px;border-radius:50%}
-nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto;font-weight:600;font-size:15px}
-nav a{color:#f3d3e4;text-decoration:none}nav a:hover{color:#fff}
-.btn-carrinho{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--rosa);background:#2a0820;font-weight:700;font-size:15px}
-.contador{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--ouro);color:#34081f;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-/* hero */
-.hero{background:radial-gradient(circle at 78% 30%,#5a1446 0%,var(--bg) 60%);border-bottom:1px solid var(--linha)}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:64px;padding-bottom:56px}
-.hero-texto{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.hero h1{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.05}
-.hero p{margin:0;font-size:18px;color:#e8c9da;max-width:560px}
-.hero-card{flex:1 1 300px;display:flex;justify-content:center}
-.destaque{width:300px;padding:28px;border-radius:28px;background:#26081d;border:2px solid var(--rosa);box-shadow:0 0 40px rgba(255,64,160,.35);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.destaque img{width:150px;height:180px;object-fit:contain}
-/* catálogo */
-section{padding:56px 0}
-.cab{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-bottom:24px}
-.cab h2{margin:0 0 6px;font-size:34px}
-.cab p{margin:0;color:var(--suave)}
-.busca{flex:0 1 320px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--suave);margin-left:auto}
-.busca input{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--linha2);background:var(--card);color:#fff;font-size:15px}
-.busca input::placeholder{color:var(--fraco)}
-.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
-.cat{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 18px;border-radius:18px;text-align:left;border:2px solid var(--linha);background:var(--card)}
-.cat[aria-pressed=true]{border-color:var(--rosa);background:linear-gradient(135deg,#5a1446,#2a0820);box-shadow:0 0 24px rgba(255,64,160,.3)}
-.cat b{display:block;font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;font-size:20px}
-.cat small{font-size:13px;font-weight:600;opacity:.85}
-.jogos{display:flex;flex-wrap:wrap;gap:10px;padding:14px;margin-bottom:22px;border-radius:18px;background:#1a0514;border:1px solid var(--linha)}
-.jogo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;font-weight:700;font-size:14px;border:2px solid var(--linha);background:transparent;color:#f3d3e4}
-.jogo span{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:800;background:#34102a}
-.jogo.vazio{color:#a5899a}
-.jogo[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa);color:#fff}
-.jogo[aria-pressed=true] span{background:#fff;color:#b0136a}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.produto{display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--linha);overflow:hidden}
-.p-topo{display:flex;gap:16px;padding:18px 18px 0}
-.p-img{width:88px;height:88px;flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center}
-.p-img img{height:74px;object-fit:contain}
-.p-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.p-info h3{margin:0;font-size:17px;line-height:1.3;color:#fff}
-.p-info p{margin:0;font-size:13px;color:#cfa9bf}
-.p-vars{padding:14px 18px 0;display:flex;flex-direction:column;gap:8px}
-.p-vars>small{font-size:12px;font-weight:700;letter-spacing:.8px;color:#cfa9bf}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--linha);background:var(--card2);color:#e8c9da}
-.chip[aria-pressed=true]{border:2px solid var(--rosa);background:#3d0c2d;color:#fff}
-.chip.esgotado{text-decoration:line-through}
-.estoque{font-size:12px;font-weight:600;color:var(--verde)}
-.estoque.fim{color:#ff9db0}
-.p-rodape{margin-top:auto;padding:16px 18px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.preco{flex:1 1 110px;display:flex;flex-direction:column}
-.preco b{font-family:Montserrat,sans-serif;font-style:italic;font-weight:900;font-size:24px;color:var(--rosa-claro)}
-.preco s{font-size:13px;color:var(--fraco)}
-.preco small{font-size:12px;color:#cfa9bf}
-.qtd{display:flex;align-items:center;border-radius:22px;border:1px solid var(--linha2)}
-.qtd button{width:40px;height:44px;border:0;background:transparent;font-size:18px}
-.qtd span{min-width:24px;text-align:center;font-weight:800}
-h3.secao{grid-column:1/-1;margin:14px 0 -4px;font-size:20px;color:#fff;display:flex;align-items:center;gap:10px}
-h3.secao small{font:600 13px Inter,sans-serif;color:var(--suave)}
-.capa-jogo{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:20px;border:1px solid var(--linha);margin-bottom:20px}
-.produto.acabou{opacity:.62}
-.qtd input{width:58px;height:44px;border:0;background:transparent;color:#fff;text-align:center;font:800 15px Inter,sans-serif;appearance:textfield;-moz-appearance:textfield}
-.qtd input::-webkit-outer-spin-button,.qtd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.linha .qtd input{height:36px;width:52px}
-.garantias{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:#f3d3e4;padding:0;margin:0;list-style:none}
-.garantias li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:7px}
-.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.nota{margin:0;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--linha)}
-.nota b{color:var(--ouro);letter-spacing:2px}.nota p{margin:8px 0 0;color:#f3d3e4}
-.minimo{font-size:13px;font-weight:600;color:var(--ouro)}
-.vazio-box{padding:40px 24px;border-radius:20px;background:var(--card);border:1px dashed var(--linha2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.vazio-box p{color:var(--suave);max-width:460px;margin:0}
-.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.passo{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--linha)}
-.passo b{font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;color:var(--rosa)}
-.passo h3{margin:8px 0 6px;font-size:18px;color:#fff}.passo p{margin:0;color:var(--suave)}
-details{padding:18px 22px;border-radius:16px;background:var(--card);border:1px solid var(--linha);margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--suave)}
-.faixa{background:#26081d;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:32px}
-.faixa h2{margin:0 0 10px;font-size:34px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:32px;padding-bottom:48px;color:var(--fraco);font-size:13px}
-/* aviso e carrinho */
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:28px;background:#2a0820;border:2px solid var(--rosa);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
-.toast button{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--rosa);font-weight:800;white-space:nowrap}
-.fundo{position:fixed;inset:0;z-index:40;background:rgba(8,1,6,.65);border:0}
-.gaveta{position:fixed;top:0;right:0;z-index:41;width:min(440px,100%);height:100%;background:var(--card2);border-left:1px solid var(--linha2);display:flex;flex-direction:column;animation:entra .2s ease-out}
-@keyframes entra{from{transform:translateX(40px);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-.g-topo{padding:20px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #3a1030}
-.g-topo h2{margin:0;font-size:24px}
-.redondo{width:44px;height:44px;border-radius:22px;border:1px solid var(--linha2);background:transparent;display:flex;align-items:center;justify-content:center}
-.g-itens{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
-.linha{display:flex;gap:12px;padding:12px;border-radius:16px;background:#22071a;border:1px solid #3a1030}
-.linha .p-img{width:56px;height:56px;border-radius:12px}.linha .p-img img{height:46px}
-.linha .qtd button{width:36px;height:36px;font-size:17px}
-.lixo{width:36px;height:36px;flex:none;border-radius:18px;border:0;background:transparent;color:#cfa9bf;display:flex;align-items:center;justify-content:center}
-.g-rodape{padding:18px 22px 22px;border-top:1px solid #3a1030;background:#1c0515;display:flex;flex-direction:column;gap:12px}
-.g-rodape .btn{min-height:50px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 72px)}
+body{margin:0;background:var(--noite);color:var(--marfim);font:400 17px/1.5 "Source Sans 3",system-ui,sans-serif}
+body.travado{overflow:hidden}
+h1,h2,h3,.marca,.fala{font-family:Gelasio,Georgia,serif;font-weight:700;text-wrap:balance;font-variant-numeric:lining-nums}
+h1,h2,h3,p{margin:0}
+a{color:var(--cetim)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.folha{max-width:1180px;margin:0 auto;padding:0 28px}
 .oculto{display:none!important}
-@media (max-width:640px){nav{display:none}.marca{font-size:17px;gap:8px}.marca img{width:36px;height:36px}header .wrap{flex-wrap:nowrap;justify-content:space-between;padding-left:16px;padding-right:16px}.btn-carrinho{padding:0 14px}.hero .wrap{padding-top:40px}.cab h2,.faixa h2{font-size:28px}}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:6px;background:var(--cetim);color:#35092b;font-weight:700;text-decoration:none}
+.botao:hover{background:#ffc3dd}
+.botao:disabled{background:var(--ameixa2);color:var(--lilas)}
+.botao.fio{background:none;color:var(--marfim);box-shadow:inset 0 0 0 1.5px var(--cetim)}
+.botao.fio:hover{background:var(--ameixa2)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;height:var(--topo);background:var(--noite);border-bottom:1px solid var(--fio)}
+.topo .folha{height:100%;display:flex;align-items:center;gap:22px}
+.marca{display:flex;align-items:center;gap:11px;font-size:23px;font-style:italic;color:var(--cetim);text-decoration:none;white-space:nowrap}
+.marca img{width:42px;height:42px;border-radius:50%}
+.busca{flex:1;max-width:420px;margin-left:auto}
+.busca input{width:100%;height:42px;padding:0 16px;border-radius:6px;border:1px solid var(--fio);background:var(--ameixa)}
+.busca input::placeholder{color:var(--lilas);opacity:1}
+.abre-carrinho{display:flex;align-items:center;gap:9px;height:42px;padding:0 16px;border:0;border-radius:6px;background:var(--ameixa2);font-weight:700;white-space:nowrap}
+.abre-carrinho.cheio{background:var(--cetim);color:#35092b}
+
+/* capa */
+.capa{position:relative;overflow:hidden;border-bottom:1px solid var(--fio)}
+.capa .folha{position:relative;min-height:540px;display:flex;align-items:center}
+.capa-arte{position:absolute;right:max(-20px,calc(50% - 640px));top:0;height:100%;width:auto;max-width:none}
+.capa-ramo{position:absolute;left:0;top:0;width:min(280px,21vw)}
+.capa-texto{position:relative;max-width:560px;padding:120px 0 64px}
+.capa h1{font-size:clamp(42px,5.4vw,68px);line-height:1.04;letter-spacing:-.015em}
+.capa p{margin:20px 0 30px;font-size:20px;color:#eed7e8;max-width:470px}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.capa-nota{display:inline-block;margin-top:24px;color:var(--ouro);font-weight:600;text-underline-offset:4px}
+
+/* promoção */
+.promo{background:var(--cetim);color:#35092b}
+.promo .folha{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding-top:15px;padding-bottom:15px}
+.promo strong,.sacola-total strong,.compra li::before{font-variant-numeric:lining-nums!important}
+.promo strong{font:700 23px/1.2 Gelasio,Georgia,serif}
+.promo s{opacity:.75}
+.promo button{margin-left:auto;min-height:42px;padding:0 20px;border:0;border-radius:6px;background:#35092b;color:var(--marfim);font-weight:700}
+
+/* catálogo */
+.catalogo{padding:64px 0 88px}
+.catalogo .folha{display:grid;grid-template-columns:230px minmax(0,1fr);gap:52px;align-items:start}
+.jogos{position:sticky;top:calc(var(--topo) + 28px);display:flex;flex-direction:column}
+.jogos button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border:0;border-bottom:1px solid var(--fio);background:none;text-align:left;font-weight:600;color:var(--lilas)}
+.jogos button:hover{color:var(--marfim)}
+.jogos button span{font-size:15px;font-weight:400;font-variant-numeric:tabular-nums}
+.jogos button[aria-current=true]{color:var(--cetim);border-bottom-color:var(--cetim);box-shadow:0 1px 0 var(--cetim);font-weight:700}
+.vitrine-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:18px}
+.vitrine h2{font-size:42px;line-height:1.1}
+.ordem{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--lilas)}
+.ordem select{height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--fio);background:var(--ameixa);color:var(--marfim)}
+.secoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.secoes button{min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--fio);background:none;font-weight:600;font-size:16px;color:#eed7e8}
+.secoes button[aria-pressed=true]{background:var(--marfim);border-color:var(--marfim);color:#35092b}
+.lista h3{font-size:25px;font-style:italic;color:var(--cetim);margin:34px 0 4px}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto 112px;align-items:center;gap:16px;min-height:78px;padding:11px 0;border-bottom:1px solid var(--fio)}
+.item.com-foto{grid-template-columns:56px minmax(0,1fr) auto 112px}
+.item img{width:56px;height:56px;object-fit:contain;border-radius:6px;background:var(--ameixa)}
+.item b{display:block;font-weight:600;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.item small{display:block;font-size:15px;color:var(--lilas)}
+.item small.pouco{color:var(--ouro)}
+.preco{text-align:right;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.preco s{display:block;font-size:15px;font-weight:400;color:var(--lilas)}
+.preco.oferta{color:var(--ouro)}
+.por{justify-self:end;width:112px;height:42px;border-radius:6px;border:0;background:none;box-shadow:inset 0 0 0 1.5px var(--cetim);color:var(--cetim);font-weight:700}
+.por:hover{background:var(--cetim);color:#35092b}
+.passo-q{justify-self:end;width:112px;height:42px;display:flex;border-radius:6px;background:var(--cetim);color:#35092b}
+.passo-q button{width:34px;border:0;background:none;font-size:20px;font-weight:700;line-height:1}
+.passo-q button:disabled{opacity:.35}
+.passo-q input{width:44px;border:0;background:none;text-align:center;font-weight:700;padding:0;appearance:textfield;-moz-appearance:textfield}
+.passo-q input::-webkit-inner-spin-button,.passo-q input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.item.acabou b,.item.acabou .preco{color:var(--lilas);font-weight:400}
+.item.acabou .fim{justify-self:end;font-size:16px;color:var(--lilas)}
+.nada{padding:44px 0;max-width:460px}
+.nada h3{margin:0 0 8px;color:var(--marfim);font-style:normal}
+.nada p{margin-bottom:20px;color:var(--lilas)}
+
+/* como comprar */
+.compra{background:#fbe9ec;color:#35092b}
+.compra .folha{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:stretch;gap:64px}
+.compra img{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 40%;display:block}
+.compra-texto{padding:72px 0}
+.compra h2{font-size:42px;margin-bottom:26px}
+.compra ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.compra li{counter-increment:p;display:grid;grid-template-columns:46px 1fr;padding:17px 0;border-top:1px solid #dcb7c4}
+.compra li::before{content:counter(p);font:italic 700 32px/1 Gelasio,Georgia,serif;color:#a62a6d}
+.compra li b{display:block;font-size:20px}
+.compra li span{max-width:52ch}
+
+/* avaliações */
+.clientes{padding:88px 0 40px}
+.clientes h2,.duvidas h2{font-size:42px}
+.clientes>.folha>p{color:var(--ouro);font-weight:600;margin:6px 0 34px}
+.falas{columns:2;column-gap:64px}
+.fala{break-inside:avoid;margin:0 0 34px;font-weight:600;font-size:23px;line-height:1.38}
+.fala span{display:block;margin-top:6px;font:400 17px "Source Sans 3",sans-serif;color:var(--ouro);letter-spacing:3px}
+
+/* dúvidas */
+.duvidas{padding:56px 0 96px}
+.duvidas .folha{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px}
+.duvidas p{color:#eed7e8;max-width:62ch}
+.duvidas .lado p{margin:12px 0 22px;color:var(--lilas)}
+details{border-bottom:1px solid var(--fio)}
+summary{padding:17px 34px 17px 0;font-weight:600;font-size:19px;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:400;color:var(--cetim)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px}
+footer{border-top:1px solid var(--fio);padding:34px 0 48px;color:var(--lilas);font-size:16px}
+footer .folha{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* carrinho */
+.fundo{position:fixed;inset:0;z-index:40;border:0;background:rgba(18,3,18,.72)}
+.sacola{position:fixed;z-index:41;top:0;right:0;width:min(460px,100%);height:100dvh;display:flex;flex-direction:column;background:#fbe9ec;color:#35092b;animation:abre .22s ease-out}
+@keyframes abre{from{transform:translateX(48px);opacity:0}}
+.sacola-topo{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px}
+.sacola h2{font-size:30px}
+.sacola-topo button{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:30px;line-height:1}
+.sacola-itens{flex:1;overflow-y:auto;padding:0 24px;margin:0;list-style:none}
+.sacola-itens li{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid #dcb7c4}
+.sacola-itens b{font-weight:600;font-size:18px;line-height:1.25}
+.sacola-itens .soma{font-weight:700;font-variant-numeric:tabular-nums}
+.sacola-itens .cada{font-weight:400;color:#7a4566}
+.sacola-itens .tira{justify-self:end;border:0;background:none;padding:4px 0;color:#8e205b;text-decoration:underline;text-underline-offset:3px}
+.sacola .passo-q{background:#35092b;color:var(--marfim)}
+.sacola-pe{padding:18px 24px 22px;border-top:1px solid #dcb7c4;display:flex;flex-direction:column;gap:12px}
+.sacola-total{display:flex;justify-content:space-between;align-items:baseline;font-size:19px}
+.sacola-total strong{font:700 34px/1 Gelasio,Georgia,serif}
+.sacola .botao{background:#8e205b;color:#fff;width:100%}
+.sacola .botao:hover{background:#a62a6d}
+.sacola .botao:disabled{background:#dcb7c4;color:#5c2f4b}
+.sacola a{color:#8e205b}
+.sacola-pe p{font-size:16px;color:#5c2f4b}
+.aviso{font-weight:600;color:#8e205b!important}
+.vazia{padding:40px 24px;flex:1}
+.vazia p{margin:8px 0 22px}
+.barra{display:none}
+
+@media (max-width:1020px){.itens{grid-template-columns:1fr}.falas{column-gap:40px}}
+@media (max-width:760px){
+:root{--topo:112px}
+html{scroll-padding-top:calc(var(--topo) + 64px)}
+body{padding-bottom:76px}
+.folha{padding:0 18px}
+.topo .folha{flex-wrap:wrap;gap:0 12px;align-content:center}
+.marca{font-size:21px}.marca img{width:36px;height:36px}
+.abre-carrinho{margin-left:auto;height:38px;padding:0 13px}
+.busca{order:3;flex:1 0 100%;max-width:none;margin-top:9px}
+.capa .folha{min-height:0;display:block}
+.capa-arte{right:-64px;top:0;height:330px}
+.capa-ramo{display:none}
+.capa-texto{padding:286px 0 36px}
+.capa h1{font-size:42px}
+.capa p{font-size:18px;margin:14px 0 22px}
+.capa-acoes .botao{flex:1 1 150px;padding:0 14px}
+.so-pc{display:none}
+.promo .folha{flex-wrap:nowrap;gap:14px;font-size:16px}.promo strong{flex:1;font-size:19px}.promo .folha>span{display:none}.promo button{flex:none;padding:0 16px}
+.catalogo{padding:0 0 56px}
+.catalogo .folha{display:block}
+.jogos{top:var(--topo);z-index:10;flex-direction:row;gap:24px;overflow-x:auto;margin:0 -18px 28px;padding:0 18px;background:var(--noite);border-bottom:1px solid var(--fio);scrollbar-width:none}
+.jogos::-webkit-scrollbar{display:none}
+.jogos button{flex:none;padding:15px 0 13px;border-bottom:2px solid transparent}
+.jogos button[aria-current=true]{box-shadow:none}
+.jogos button span{margin-left:-5px}
+.vitrine h2,.compra h2,.clientes h2,.duvidas h2{font-size:34px}
+.secoes{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+.secoes button{flex:none}
+.item,.item.com-foto{gap:12px}
+.compra .folha{grid-template-columns:1fr;gap:0;padding:0}
+.compra img{min-height:0;height:250px;object-position:50% 45%}
+.compra-texto{padding:36px 18px 48px}
+.clientes{padding:56px 0 20px}.falas{columns:1}.fala{font-size:21px}
+.duvidas{padding:36px 0 60px}.duvidas .folha{grid-template-columns:1fr;gap:20px}
+.barra{position:fixed;z-index:15;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px calc(11px + env(safe-area-inset-bottom));border:0;background:var(--cetim);color:#35092b;font-weight:700;font-size:18px;text-align:left}
+body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<a class="marca titulo" href="#inicio"><img src="img/logo.webp" alt="">MAYUMI STORE</a>
-<nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a><a href="#discord">Discord</a></nav>
-<button class="btn-carrinho" id="abrir-carrinho" aria-label="Abrir carrinho">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-<span id="total-topo">Carrinho</span><span class="contador oculto" id="contador"></span>
-</button>
-</div>
-</header>
+<header class="topo"><div class="folha">
+<a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a>
+<label class="busca"><span class="so-leitor">Buscar no catálogo</span><input id="busca" type="search" placeholder="Buscar item, ex.: Icewing" autocomplete="off"></label>
+<button class="abre-carrinho" type="button" data-abrir><span id="topo-total">Sacola</span></button>
+</div></header>
 
 <main>
-<section class="hero" id="inicio">
-<div class="wrap">
-<div class="hero-texto">
-<span class="selo" style="align-self:flex-start;letter-spacing:1px">LOJA GAMER · PEDIDOS PELO DISCORD</span>
-<h1 class="titulo">Itens de Roblox, Robux e Free Fire</h1>
-<p>Monte o carrinho aqui e finalize no Discord. O Pix é confirmado sozinho e você acompanha a entrega no seu ticket privado.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a class="btn" href="#catalogo" data-ir="roblox">Ver itens de Roblox</a>
-<a class="btn vazado" href="#catalogo" data-ir="robux">Robux</a>
-<a class="btn vazado" href="#catalogo" data-ir="ff">Free Fire</a>
-</div>
-<ul class="garantias"><li>Pix automático</li><li>Entrega em até 24 horas</li><li>Reembolso se não entregarmos</li></ul>
-</div>
-<div class="hero-card" id="destaque"></div>
-</div>
-</section>
-
-<section id="catalogo">
-<div class="wrap">
-<div class="cab">
-<div><h2 class="titulo">Catálogo</h2><p>Preços e estoque iguais aos do Discord, atualizados pelo bot da loja.</p></div>
-<label class="busca">Buscar item<input id="busca" type="search" placeholder="Ex.: Icewing, diamantes, ovo" autocomplete="off"></label>
-</div>
-<div class="categorias" id="categorias"></div>
-<div class="jogos oculto" id="jogos"></div>
-<div id="lista" aria-live="polite"><div class="vazio-box"><p>Carregando catálogo…</p></div></div>
-</div>
-</section>
-
-<section id="como-comprar">
-<div class="wrap">
-<h2 class="titulo" style="margin:0 0 24px;font-size:34px">Como comprar</h2>
-<div class="passos">
-<div class="passo"><b>1</b><h3>Monte o carrinho</h3><p>Escolha a opção de cada item e confira o total.</p></div>
-<div class="passo"><b>2</b><h3>Abra o pedido no Discord</h3><p>No canal abrir-pedido, toque em <strong>Abrir pedido</strong>, escolha <strong>Já montei no site</strong> e cole. Seu ticket privado abre com tudo somado.</p></div>
-<div class="passo"><b>3</b><h3>Pague e receba</h3><p>Toque em <strong>Quero pagar</strong> para receber o Pix. A confirmação é automática e a equipe entrega em seguida.</p></div>
+<section class="capa" id="inicio">
+<img class="capa-ramo" src="img/ramo.webp" alt="">
+<div class="folha">
+<img class="capa-arte" src="img/capa.webp" alt="" width="702" height="724">
+<div class="capa-texto">
+<h1>Itens de Roblox, Robux e Free Fire no Pix</h1>
+<p>Escolha aqui, pague pelo Discord e acompanhe a entrega no seu ticket privado.</p>
+<div class="capa-acoes"><a class="botao" href="#catalogo">Ver catálogo</a><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Entrar no Discord</a></div>
+<a class="capa-nota oculto" id="capa-nota" href="#clientes"></a>
 </div>
 </div>
 </section>
 
-<section id="duvidas" style="padding-top:0">
-<div class="wrap">
-<h2 class="titulo" style="margin:0 0 20px;font-size:34px">Dúvidas frequentes</h2>
-<details><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Robux por Gamepass segue também o prazo do Roblox.</p></details>
-<details class="oculto" id="faq-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
-<details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. É só pedir no próprio ticket.</p></details>
-<details><summary>O que vocês precisam para entregar?</summary><p>Roblox: seu @usuário. Robux: seu @usuário e o ID do jogo onde está o passe. Free Fire: o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
-<details><summary>Quais formas de pagamento?</summary><p>Pix, com QR Code e copia e cola enviados no seu ticket. O bot confirma o pagamento sozinho.</p></details>
+<section class="promo oculto" id="promo" aria-label="Promoção"></section>
+
+<section class="catalogo" id="catalogo"><div class="folha">
+<nav class="jogos" id="jogos" aria-label="Categorias"></nav>
+<div class="vitrine">
+<div class="vitrine-topo"><h2 id="titulo">Catálogo</h2>
+<label class="ordem">Ordenar por <select id="ordem"><option value="loja">Ordem da loja</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></label></div>
+<div class="secoes" id="secoes"></div>
+<div class="lista" id="lista"><p>Carregando o catálogo…</p></div>
+<p class="so-leitor" id="anuncio" role="status"></p>
+</div>
+</div></section>
+
+<section class="compra" id="como-comprar"><div class="folha">
+<img src="img/sacola.webp" alt="" loading="lazy">
+<div class="compra-texto"><h2>Como comprar</h2>
+<ol>
+<li><div><b>Monte a sacola</b><span>Escolha os itens e as quantidades. O total aparece na hora.</span></div></li>
+<li><div><b>Cole o pedido no Discord</b><span>No canal abrir-pedido, toque em Abrir pedido, escolha “Já montei no site” e cole. Seu ticket abre com tudo somado.</span></div></li>
+<li><div><b>Pague o Pix e receba</b><span>Toque em Quero pagar no ticket. O pagamento é confirmado sozinho e a entrega sai em até 24 horas, no horário de atendimento.</span></div></li>
+</ol></div>
+</div></section>
+
+<section class="clientes oculto" id="clientes"><div class="folha"><h2>O que os clientes dizem</h2><p id="media"></p><div class="falas" id="falas"></div></div></section>
+
+<section class="duvidas" id="duvidas"><div class="folha">
+<div class="lado"><h2>Dúvidas</h2><p>Não achou a resposta? Pergunte no canal de dúvidas do Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Abrir o Discord</a></div>
+<div>
+<details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Robux por Gamepass segue também o prazo do Roblox.</p></details>
+<details class="oculto" id="d-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
+<details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no próprio ticket.</p></details>
+<details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. Para Robux, seu @usuário e o ID do jogo onde está o passe. Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
 <details><summary>Como recebo itens do Adopt Me?</summary><p>Por troca dentro do jogo. Cada troca leva até 18 itens.</p></details>
-<details><summary>Os preços do site são os mesmos do Discord?</summary><p>Sim. O catálogo do site é atualizado sozinho pelo bot da loja, com o mesmo estoque e as mesmas promoções.</p></details>
+<details><summary>O preço do site é o mesmo do Discord?</summary><p>Sim. O bot da loja atualiza os dois com o mesmo preço, estoque e promoção.</p></details>
 </div>
-</section>
-
-<section id="avaliacoes" class="oculto" style="padding-top:0">
-<div class="wrap">
-<div class="cab"><div><h2 class="titulo">Quem já comprou</h2><p id="media"></p></div></div>
-<div class="notas" id="notas"></div>
-</div>
-</section>
-
-<section class="faixa" id="discord">
-<div class="wrap">
-<div style="flex:999 1 480px;min-width:0">
-<h2 class="titulo">Entre no Discord da Mayumi Store</h2>
-<p style="margin:0;color:#e8c9da">Pedidos em ticket privado, canal de dúvidas com resposta na hora, intermediação entre jogadores e sorteios.</p>
-</div>
-<a class="btn link-discord" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a>
-</div>
-</section>
+</div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Mayumi Store · TikTok @mayumi_01oficial · GGMAX Mayumi_01</span><span>Loja independente, sem vínculo com a Roblox Corporation ou a Garena.</span></div></footer>
+<footer><div class="folha"><nav aria-label="Redes"><a href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@mayumi_01oficial" target="_blank" rel="noopener">TikTok</a><span>GGMAX: Mayumi_01</span></nav><span>Loja independente, sem vínculo com a Roblox Corporation ou a Garena.</span></div></footer>
 
-<div class="toast oculto" id="toast" role="status"><span id="toast-texto"></span><button type="button" id="toast-ver">Ver carrinho</button></div>
+<button class="barra" type="button" data-abrir><span id="barra-itens"></span><span id="barra-total"></span></button>
 
 <div id="carrinho" class="oculto">
-<button class="fundo" type="button" data-fechar aria-label="Fechar carrinho"></button>
-<aside class="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-titulo">
-<div class="g-topo">
-<div style="flex:1"><h2 class="titulo" id="g-titulo">Seu carrinho</h2><span style="font-size:13px;color:#cfa9bf" id="g-resumo"></span></div>
-<button class="redondo" type="button" data-fechar aria-label="Fechar carrinho"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div>
-<div class="g-itens" id="g-itens"></div>
-<div class="g-rodape" id="g-rodape">
-<div style="display:flex;justify-content:space-between;font-size:14px;color:#cfa9bf"><span>Pagamento</span><span>Pix no seu ticket</span></div>
-<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:700">Total</span><strong class="titulo" style="font-size:28px;color:var(--rosa-claro)" id="g-total"></strong></div>
-<span class="minimo oculto" id="g-minimo"></span>
-<button class="btn" type="button" id="copiar">Copiar pedido</button>
-<a class="btn vazado link-pedido" href="https://discord.gg/9Wy7Bk85U8">Finalizar no Discord</a>
-<span style="font-size:12px;color:var(--fraco);text-align:center">Copie, toque em Abrir pedido no Discord, escolha “Já montei no site” e cole.</span>
+<button class="fundo" type="button" data-fechar tabindex="-1" aria-label="Fechar sacola"></button>
+<aside class="sacola" role="dialog" aria-modal="true" aria-labelledby="s-titulo">
+<div class="sacola-topo"><h2 id="s-titulo">Sua sacola</h2><button type="button" data-fechar aria-label="Fechar sacola">×</button></div>
+<div class="vazia" id="vazia"><b>Nada por aqui ainda.</b><p>Escolha um item no catálogo e ele aparece nesta sacola.</p><button class="botao" type="button" data-fechar>Ver catálogo</button></div>
+<ul class="sacola-itens" id="s-itens"></ul>
+<div class="sacola-pe" id="s-pe">
+<div class="sacola-total"><span>Total no Pix</span><strong id="s-total"></strong></div>
+<p class="aviso oculto" id="s-aviso"></p>
+<button class="botao" type="button" id="finalizar">Copiar pedido e abrir o Discord</button>
+<p id="s-dica">No canal abrir-pedido: Abrir pedido, “Já montei no site” e cole. Primeira vez? <a href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Entre no servidor</a> antes.</p>
 </div>
 </aside>
 </div>
@@ -244,227 +289,170 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <script>
 (() => {
   'use strict';
-  // De onde vem o catálogo: o bot grava loja.json neste mesmo site.
-  const CATALOGO_URL = 'loja.json';
-  const CATS = [
-    { id: 'roblox', nome: 'Roblox', icone: 'M4 6 18 3l3 14-14 3z M10 10l4-1 1 4-4 1z' },
-    { id: 'robux', nome: 'Robux', icone: 'M12 2l8.7 5v10L12 22l-8.7-5V7z M9 9h6v6H9z' },
-    { id: 'ff', nome: 'Free Fire', icone: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-6 1-8z' },
-    { id: 'stream', nome: 'Streaming', icone: 'M4 5h16v12H4z M10 9l5 2-5 2z M8 21h8' },
-    { id: 'outros', nome: 'Outros', icone: 'M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z' }
-  ];
-  const ICONES = [
-    [/diamante/i, 'M6 3h12l4 6-10 12L2 9z M2 9h20 M12 21 8 9l4-6 4 6z'],
-    [/robux/i, 'M12 2l8.7 5v10L12 22l-8.7-5V7z M9 9h6v6H9z'],
-    [/snow globe|globo/i, 'M12 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M7 17h10l2 4H5z M9 12l3-4 3 4z'],
-    [/pass[ea]/i, 'M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M13 7v12'],
-    [/po[çc][ãa]o/i, 'M9 2h6M10 2v5L5 17a3 3 0 0 0 2.7 4h8.6A3 3 0 0 0 19 17l-5-10V2M7 14h10'],
-    [/seguidor|curtida|instagram|tiktok/i, 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8'],
-    [/conta/i, 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M3 22a9 9 0 0 1 18 0'],
-    [/drag|pet|unic|gato|c[ãa]o/i, 'M4 20c4-1 6-4 6-8 3 0 6 2 8 5l2-1c-1-5-5-9-10-9V4L7 6 4 5l1 4c-1 3-1 7-1 11z']
-  ];
-  const CAPAS = { 'Murder Mystery 2': 'mm2', robux: 'robux', ff: 'free-fire', stream: 'streaming' };
-  const FUNDOS = { robux: '#3b2a10', roblox: '#3a0d2e', ff: '#3d1410', stream: '#14213d', outros: '#1d2b33' };
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const reais = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.');
+  const reais = (c) => 'R$\u00a0' + (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.');
   const normal = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const milhar = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const FOTOS = [[/^ovo de cristal$/i, 'img/ovo-cristal.webp']];
+  const NOMES = { ff: 'Free Fire', robux: 'Robux', stream: 'Streaming', outros: 'Outros' };
 
-  let loja = null, hash = '';
-  const st = { cat: 'roblox', jogo: null, busca: '', sel: {}, qtd: {}, carrinho: mem.get('mayumi-carrinho', {}) };
+  let loja = null, texto = '', itens = [], porNome = {};
+  const st = { jogo: null, secao: '', busca: '', ordem: 'loja', sacola: mem.get('mayumi-sacola', {}) };
+  const tem = (x) => x.estoque == null || x.estoque > 0;
+  const teto = (x) => (x.estoque > 0 ? x.estoque : loja.maximo || 99);
 
-  function iconeSvg(d, tam, cor) {
-    return `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${cor || '#ffd3ea'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  // Cada opção do catálogo vira uma linha: "100 Robux" e "Icewing" são comprados do mesmo jeito.
+  function montar() {
+    itens = loja.produtos.flatMap((p) => p.variacoes.map((v) => ({
+      nome: v.nome, chave: normal(v.nome), preco: v.preco, de: v.de, estoque: v.estoque,
+      nota: v.obs || p.detalhe || '', foto: v.foto || (FOTOS.find(([r]) => r.test(v.nome)) || [])[1],
+      jogo: p.categoria === 'roblox' ? p.jogo : NOMES[p.categoria] || 'Outros',
+      secao: p.secao || (p.categoria !== 'roblox' && p.jogo !== NOMES[p.categoria] ? p.jogo : '')
+    })));
+    porNome = Object.fromEntries(itens.map((x) => [x.chave, x]));
   }
-  function imagemDe(p, tam) {
-    if (/ovo de cristal/i.test(p.nome)) return `<img src="img/ovo-cristal.webp" alt="">`;
-    if (p.jogo === 'Murder Mystery 2') return iconeSvg('M14.5 4.5 20 3l-1.5 5.5L9 18l-3-3z M5 14l5 5 M7 17l-4 4', tam);
-    const achado = ICONES.find(([re]) => re.test(p.nome + ' ' + p.jogo));
-    return iconeSvg(achado ? achado[1] : CATS.find((c) => c.id === p.categoria).icone, tam);
-  }
-  const porId = () => Object.fromEntries((loja?.produtos || []).map((p) => [p.id, p]));
-  const disponivel = (v) => v.estoque === null || v.estoque === undefined || v.estoque > 0;
-  const teto = (v) => v.estoque > 0 ? v.estoque : (loja?.maximo || 99);
-  const temEstoque = (p) => p.variacoes.some(disponivel);
-  const noCarrinho = (pid, vi) => st.carrinho[pid + '|' + vi] || 0;
+  const linhas = () => Object.entries(st.sacola).map(([k, q]) => ({ x: porNome[k], k, q })).filter((l) => l.x && tem(l.x)).map((l) => ({ ...l, q: Math.min(l.q, teto(l.x)) }));
 
-  // ── catálogo ──
-  function desenharCategorias() {
+  function por(k, q) {
+    const x = porNome[k]; if (!x) return;
+    q = Math.max(0, Math.min(teto(x), Math.floor(q) || 0));
+    if (q) st.sacola[k] = q; else delete st.sacola[k];
+    mem.set('mayumi-sacola', st.sacola);
+    $('#anuncio').textContent = q ? `${q} ${x.nome} na sacola` : `${x.nome} saiu da sacola`;
+    desenhar();
+  }
+  const controle = (x, onde) => {
+    const q = Math.min(st.sacola[x.chave] || 0, teto(x)), k = esc(x.chave), n = esc(x.nome);
+    if (!q) return `<button type="button" class="por" data-por="${k}" data-foco="${onde}+${k}" aria-label="Adicionar ${n}">Adicionar</button>`;
+    return `<div class="passo-q"><button type="button" data-menos="${k}" data-foco="${onde}-${k}" aria-label="Tirar um ${n}">−</button><input type="number" inputmode="numeric" min="0" max="${teto(x)}" value="${q}" data-qtd="${k}" data-foco="${onde}=${k}" aria-label="Quantidade de ${n}"><button type="button" data-mais="${k}" data-foco="${onde}+${k}" aria-label="Mais um ${n}" ${q >= teto(x) ? 'disabled' : ''}>+</button></div>`;
+  };
+  function linha(x) {
+    const ha = tem(x), pouco = x.estoque > 0 && x.estoque <= 3;
+    const est = !ha ? '' : x.estoque == null ? 'Em estoque' : pouco ? (x.estoque === 1 ? 'Última unidade' : `Últimas ${x.estoque}`) : `${milhar(x.estoque)} em estoque`;
+    const sub = [x.nota, st.busca ? x.jogo : '', est].filter(Boolean).join(', ');
+    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.nome)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : '<span class="fim">Esgotado</span>'}</li>`;
+  }
+
+  function desenharVitrine() {
+    const ordemJogos = [...new Set(itens.map((x) => x.jogo))].map((j) => [j, itens.filter((x) => x.jogo === j && tem(x)).length]).sort((a, b) => b[1] - a[1]);
+    if (!ordemJogos.some(([j]) => j === st.jogo)) { st.jogo = (ordemJogos[0] || [''])[0]; st.secao = ''; }
     const busca = normal(st.busca.trim());
-    $('#categorias').innerHTML = CATS.map((c) => {
-      const n = loja ? loja.produtos.filter((p) => p.categoria === c.id && p.variacoes.some(disponivel)).length : 0;
-      return `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${!busca && st.cat === c.id}">${iconeSvg(c.icone, 34, 'currentColor')}<span><b>${c.nome}</b><small>${!loja ? '…' : n ? n + (n === 1 ? ' item' : ' itens') + ' em estoque' : 'Em breve'}</small></span></button>`;
-    }).join('');
-    const jogos = $('#jogos');
-    if (!loja || busca || st.cat !== 'roblox') { jogos.classList.add('oculto'); return; }
-    const nomes = [...loja.jogosRoblox, ...new Set(loja.produtos.filter((p) => p.categoria === 'roblox' && !loja.jogosRoblox.includes(p.jogo)).map((p) => p.jogo))];
-    if (!st.jogo) st.jogo = nomes.find((j) => loja.produtos.some((p) => p.jogo === j)) || nomes[0];
-    jogos.classList.remove('oculto');
-    jogos.innerHTML = nomes.map((j) => {
-      const n = loja.produtos.filter((p) => p.categoria === 'roblox' && p.jogo === j).length;
-      return `<button type="button" class="jogo${n ? '' : ' vazio'}" data-jogo="${esc(j)}" aria-pressed="${st.jogo === j}">${esc(j)} <span>${n || 'Em breve'}</span></button>`;
-    }).join('');
-  }
-
-  function desenharLista() {
-    const lista = $('#lista');
-    if (!loja) return;
-    const busca = normal(st.busca.trim());
-    const itens = busca
-      ? loja.produtos.filter((p) => normal(p.nome + ' ' + p.jogo + ' ' + p.detalhe + ' ' + (p.secao || '') + ' ' + p.variacoes.map((v) => v.nome).join(' ')).includes(busca))
-      : loja.produtos.filter((p) => p.categoria === st.cat && (st.cat !== 'roblox' || p.jogo === st.jogo));
-    if (!itens.length) {
-      const titulo = busca ? `Nada encontrado para “${esc(st.busca)}”` : `${esc(st.cat === 'roblox' ? st.jogo : CATS.find((c) => c.id === st.cat).nome)}: em breve`;
-      lista.innerHTML = `<div class="vazio-box"><span class="titulo" style="font-size:22px">${titulo}</span><p>Estamos sem estoque aqui agora. Use o Avise-me no Discord e o bot te chama por mensagem quando voltar.</p><a class="btn vazado" href="${esc(loja.discord)}">Avise-me no Discord</a></div>`;
+    const rolagem = $('#jogos').scrollLeft;
+    $('#jogos').innerHTML = ordemJogos.map(([j, n]) => `<button type="button" data-jogo="${esc(j)}" data-foco="j${esc(j)}" aria-current="${!busca && j === st.jogo}">${esc(j)} <span>${n || 'esgotado'}</span></button>`).join('');
+    $('#jogos').scrollLeft = rolagem;
+    const ativo = $('#jogos [aria-current=true]'), faixa = $('#jogos');
+    if (ativo && faixa.scrollWidth > faixa.clientWidth) faixa.scrollLeft = ativo.offsetLeft - 18;
+    let lista = busca ? itens.filter((x) => normal([x.nome, x.jogo, x.secao, x.nota].join(' ')).includes(busca)) : itens.filter((x) => x.jogo === st.jogo);
+    $('#titulo').textContent = busca ? `Busca por “${st.busca.trim()}”` : st.jogo || 'Catálogo';
+    const secoes = busca ? [] : [...new Set(lista.map((x) => x.secao).filter(Boolean))];
+    if (!secoes.includes(st.secao)) st.secao = '';
+    $('#secoes').innerHTML = secoes.length > 1 ? ['', ...secoes].map((s) => `<button type="button" data-secao="${esc(s)}" data-foco="s${esc(s)}" aria-pressed="${s === st.secao}">${esc(s || 'Todas')}</button>`).join('') : '';
+    if (st.secao) lista = lista.filter((x) => x.secao === st.secao);
+    if (!lista.length) {
+      $('#lista').innerHTML = `<div class="nada"><h3>${busca ? 'Nenhum item com esse nome' : 'Catálogo em atualização'}</h3><p>${busca ? 'Confira a escrita ou peça o item no Discord. A gente avisa quando chegar.' : 'Volte em instantes ou veja os produtos no Discord.'}</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Pedir no Discord</a></div>`;
       return;
     }
-    // Esgotados vão para o fim, sem desfazer a ordem das seções.
-    const ordem = [...new Set(itens.map((p) => p.secao || ''))];
-    itens.sort((a, b) => (busca ? 0 : ordem.indexOf(a.secao || '') - ordem.indexOf(b.secao || '')) || temEstoque(b) - temEstoque(a));
-    const capa = !busca && (CAPAS[st.cat === 'roblox' ? st.jogo : st.cat]);
-    let secaoAtual = '';
-    lista.innerHTML = (capa ? `<img class="capa-jogo" src="img/capa-${capa}.webp" width="1200" height="400" alt="">` : '') + '<div class="grade">' + itens.map((p) => {
-      const vs = p.variacoes;
-      let i = st.sel[p.id];
-      if (i === undefined || !vs[i] || !disponivel(vs[i])) i = Math.max(0, vs.findIndex(disponivel));
-      const v = vs[i], tem = disponivel(v);
-      const maxQ = Math.max(0, teto(v) - noCarrinho(p.id, i));
-      const q = Math.min(st.qtd[p.id] || 1, Math.max(1, maxQ));
-      const varias = vs.length > 1;
-      const est = !tem ? '<span class="estoque fim">● Esgotado</span>'
-        : v.estoque > 0 ? `<span class="estoque">● ${v.estoque <= 5 ? 'Só ' + v.estoque + (v.estoque === 1 ? ' unidade' : ' unidades') : 'Estoque: ' + v.estoque}</span>`
-        : '<span class="estoque">● Em estoque</span>';
-      const promo = vs.some((x) => x.de) ? '<span class="selo">Promoção</span>' : '';
-      const titulo = !busca && p.secao && p.secao !== secaoAtual ? `<h3 class="secao titulo">${esc(p.secao)}</h3>` : '';
-      secaoAtual = p.secao;
-      return titulo + `<article class="produto${temEstoque(p) ? '' : ' acabou'}">
-<div class="p-topo"><div class="p-img" style="background:${FUNDOS[p.categoria]}">${imagemDe(p, 42)}</div>
-<div class="p-info"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">${esc(p.jogo)}</span>${promo}</div><h3>${esc(p.nome)}</h3>${p.detalhe || v.obs ? `<p>${esc(v.obs || p.detalhe)}</p>` : ''}</div></div>
-<div class="p-vars">${varias ? '<small>ESCOLHA A OPÇÃO</small><div class="chips">' + vs.map((x, j) => `<button type="button" class="chip${disponivel(x) ? '' : ' esgotado'}" data-p="${p.id}" data-v="${j}" aria-pressed="${j === i}" ${disponivel(x) ? '' : 'disabled title="Esgotado"'}>${esc(x.rotulo)}</button>`).join('') + '</div>' : ''}${est}</div>
-<div class="p-rodape"><div class="preco">${v.de ? `<s>${reais(v.de * q)}</s>` : ''}<b>${reais(v.preco * q)}</b><small>${q > 1 ? q + ' × ' + reais(v.preco) : varias ? esc(v.rotulo) : 'por unidade'}</small></div>
-<div class="qtd"><button type="button" data-menos="${p.id}" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" max="${Math.max(1, maxQ)}" value="${q}" data-qtd="${p.id}" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-mais="${p.id}" data-max="${maxQ}" aria-label="Mais" ${q >= maxQ ? 'disabled' : ''}>+</button></div>
-<button type="button" class="btn" style="flex:1 1 100%;min-height:44px;font-size:15px" data-add="${p.id}" data-v="${i}" data-q="${q}" ${tem && maxQ > 0 ? '' : 'disabled'}>${tem ? 'Adicionar' : 'Esgotado'}</button></div>
-</article>`;
-    }).join('') + '</div>';
+    const cmp = { menor: (a, b) => a.preco - b.preco, maior: (a, b) => b.preco - a.preco, nome: (a, b) => a.nome.localeCompare(b.nome, 'pt') }[st.ordem];
+    const arruma = (l) => [...l].sort((a, b) => tem(b) - tem(a) || (cmp ? cmp(a, b) : 0));
+    const bloco = (l) => `<ul class="itens">${arruma(l).map(linha).join('')}</ul>`;
+    $('#lista').innerHTML = !cmp && !st.secao && secoes.length > 1
+      ? ['', ...secoes].map((s) => { const l = lista.filter((x) => x.secao === s); return l.length ? (s ? `<h3>${esc(s)}</h3>` : '') + bloco(l) : ''; }).join('') : bloco(lista);
   }
 
-  // ── carrinho ──
-  function linhas() {
-    const ids = porId();
-    return Object.entries(st.carrinho).map(([k, q]) => {
-      const [pid, vi] = k.split('|'); const p = ids[pid]; const v = p && p.variacoes[+vi];
-      return p && v && q > 0 && disponivel(v) ? { k, p, v, q: Math.min(q, teto(v)) } : null;
-    }).filter(Boolean);
+  function desenharSacola() {
+    const ls = linhas(), total = ls.reduce((s, l) => s + l.x.preco * l.q, 0), n = ls.reduce((s, l) => s + l.q, 0);
+    document.body.classList.toggle('com-itens', n > 0);
+    $('.abre-carrinho').classList.toggle('cheio', n > 0);
+    $('#topo-total').innerHTML = n ? `Sacola <span class="so-pc">${reais(total)}</span>` : 'Sacola';
+    $('#barra-itens').textContent = `Ver sacola (${milhar(n)})`; $('#barra-total').textContent = reais(total);
+    $('#vazia').classList.toggle('oculto', n > 0); $('#s-pe').classList.toggle('oculto', !n); $('#s-itens').classList.toggle('oculto', !n);
+    $('#s-total').textContent = reais(total);
+    $('#s-itens').innerHTML = ls.map(({ x, q }) => `<li><b>${esc(x.nome)}</b>${controle(x, 's')}<span class="soma">${reais(x.preco * q)}${q > 1 ? ` <span class="cada">(${reais(x.preco)} cada)</span>` : ''}</span><button type="button" class="tira" data-tira="${esc(x.chave)}" aria-label="Remover ${esc(x.nome)}">Remover</button></li>`).join('');
+    const falta = (loja?.minimo || 0) - total, demais = ls.length > 10;
+    $('#s-aviso').textContent = demais ? 'Cada pedido leva até 10 produtos diferentes. Remova alguns para continuar.' : `O pedido mínimo é ${reais(loja?.minimo || 0)}. Faltam ${reais(falta)}.`;
+    $('#s-aviso').classList.toggle('oculto', !demais && falta <= 0);
+    $('#finalizar').disabled = demais || falta > 0;
   }
-  function salvarCarrinho() {
-    if (loja) { const ok = {}; linhas().forEach((l) => { ok[l.k] = l.q; }); st.carrinho = ok; }
-    mem.set('mayumi-carrinho', st.carrinho);
-  }
-  function desenharCarrinho() {
-    const ls = loja ? linhas() : [];
-    const total = ls.reduce((s, l) => s + l.v.preco * l.q, 0), n = ls.reduce((s, l) => s + l.q, 0);
-    $('#total-topo').textContent = n ? reais(total) : 'Carrinho';
-    const cont = $('#contador'); cont.textContent = n; cont.classList.toggle('oculto', !n);
-    $('#g-resumo').textContent = n ? n + (n === 1 ? ' item' : ' itens') : 'Nenhum item ainda';
-    $('#g-total').textContent = reais(total);
-    $('#g-rodape').classList.toggle('oculto', !n);
-    const falta = (loja?.minimo || 0) - total, cheio = ls.length > 10;
-    $('#g-minimo').classList.toggle('oculto', falta <= 0 && !cheio);
-    $('#g-minimo').textContent = cheio ? 'Cada pedido aceita até 10 produtos diferentes.' : 'Pedido mínimo de ' + reais(loja?.minimo || 0) + '. Faltam ' + reais(falta) + '.';
-    $('#copiar').disabled = falta > 0 || cheio;
-    $('#g-itens').innerHTML = n ? ls.map((l) => `<div class="linha">
-<div class="p-img" style="background:${FUNDOS[l.p.categoria]}">${imagemDe(l.p, 28)}</div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
-<div style="display:flex;gap:8px"><div style="flex:1;min-width:0"><div style="font-weight:700;color:#fff;font-size:15px;line-height:1.3">${esc(l.p.nome)}</div><div style="font-size:13px;color:#cfa9bf">${l.p.variacoes.length > 1 ? esc(l.v.rotulo) + ' · ' : ''}${reais(l.v.preco)}</div></div>
-<button type="button" class="lixo" data-rem="${l.k}" aria-label="Remover ${esc(l.p.nome)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
-<div style="display:flex;align-items:center;justify-content:space-between"><div class="qtd"><button type="button" data-lmenos="${l.k}" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" max="${teto(l.v)}" value="${l.q}" data-lqtd="${l.k}" aria-label="Quantidade de ${esc(l.p.nome)}"><button type="button" data-lmais="${l.k}" aria-label="Mais" ${l.q >= teto(l.v) ? 'disabled' : ''}>+</button></div>
-<span class="titulo" style="font-size:18px;color:var(--rosa-claro)">${reais(l.v.preco * l.q)}</span></div></div></div>`).join('')
-      : `<div style="margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 0">${iconeSvg('M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6', 56, '#ff7cc0')}<b style="font-size:17px">Seu carrinho está vazio</b><span style="color:#cfa9bf;font-size:14px">Escolha uma categoria no catálogo para começar.</span><button type="button" class="btn vazado" data-fechar>Ver catálogo</button></div>`;
-  }
-  function textoPedido() {
-    const ls = linhas();
-    return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.v.nome} = ${reais(l.v.preco * l.q)}`).join('\n')
-      + '\nTotal: ' + reais(ls.reduce((s, l) => s + l.v.preco * l.q, 0));
-  }
-  let ultimoFoco = null;
-  function abrirCarrinho() { ultimoFoco = document.activeElement; $('#toast').classList.add('oculto'); $('#carrinho').classList.remove('oculto'); document.body.style.overflow = 'hidden'; $('#carrinho .redondo').focus(); }
-  function fecharCarrinho() { $('#carrinho').classList.add('oculto'); document.body.style.overflow = ''; if (ultimoFoco) ultimoFoco.focus(); }
-  let tToast;
-  function aviso(t) { clearTimeout(tToast); $('#toast-texto').textContent = t; $('#toast').classList.remove('oculto'); tToast = setTimeout(() => $('#toast').classList.add('oculto'), 3500); }
 
-  // ── destaque, horário e avaliações vêm do bot ──
   function desenharLoja() {
-    if (!loja) return;
-    const todos = loja.produtos.filter(temEstoque);
-    const p = todos.find((x) => x.variacoes.some((v) => v.de && disponivel(v))) || todos.find((x) => /snow globe box/i.test(x.nome)) || todos.find((x) => x.jogo === 'Murder Mystery 2') || todos[0];
-    if (p) {
-      const v = p.variacoes.find((x) => x.de && disponivel(x)) || p.variacoes.find(disponivel);
-      $('#destaque').innerHTML = `<div class="destaque"><span class="selo">${v.de ? 'PROMOÇÃO' : 'DESTAQUE'}</span>${imagemDe(p, 120)}<span class="titulo" style="font-size:24px">${esc(p.nome)}</span><span style="font-size:14px;color:#e8c9da">${esc(p.jogo)}${v.estoque > 0 ? ' · ' + v.estoque + ' em estoque' : ''}</span><span class="titulo" style="font-size:36px;color:var(--rosa-claro)">${reais(v.preco)}</span><a class="btn" style="width:100%" href="#catalogo" data-ir="${p.categoria}" data-jogo="${esc(p.jogo)}">Ver no catálogo</a></div>`;
-    }
+    const p = itens.find((x) => x.de && tem(x));
+    $('#promo').classList.toggle('oculto', !p);
+    if (p) $('#promo').innerHTML = `<div class="folha"><strong>${esc(p.nome)} por ${reais(p.preco)}</strong><span>Antes <s>${reais(p.de)}</s>${p.estoque > 0 ? `. Restam ${milhar(p.estoque)}.` : '.'}</span><button type="button" data-ver="${esc(p.jogo)}">Aproveitar</button></div>`;
     const h = loja.horario || [];
-    $('#faq-horario').classList.toggle('oculto', !h.length);
-    $('#horario').innerHTML = h.map(esc).join('<br>') + '<br>Fora desse horário o pedido fica salvo e é entregue quando a equipe voltar.';
-    const av = loja.avaliacoes || {}, textos = av.textos || [];
-    $('#avaliacoes').classList.toggle('oculto', !textos.length);
-    $('#media').textContent = `Nota ${String(av.media).replace('.', ',')} de 5 em ${av.total} ${av.total === 1 ? 'avaliação' : 'avaliações'} feitas no Discord.`;
-    $('#notas').innerHTML = textos.map((a) => `<blockquote class="nota"><b aria-label="${a.estrelas} de 5">${'★'.repeat(a.estrelas)}${'☆'.repeat(5 - a.estrelas)}</b><p>${esc(a.texto)}</p></blockquote>`).join('');
+    $('#d-horario').classList.toggle('oculto', !h.length);
+    $('#horario').innerHTML = h.map(esc).join('<br>') + '<br>Pedidos feitos fora desse horário são entregues quando a equipe voltar.';
+    const a = loja.avaliacoes || {}, t = a.textos || [], media = String(a.media).replace('.', ',');
+    const nota = `Nota ${media} de 5, em ${a.total} ${a.total === 1 ? 'avaliação' : 'avaliações'} no Discord`;
+    $('#clientes').classList.toggle('oculto', !t.length); $('#capa-nota').classList.toggle('oculto', !t.length);
+    $('#capa-nota').textContent = nota; $('#media').textContent = nota;
+    $('#falas').innerHTML = t.map((x) => `<blockquote class="fala">“${esc(x.texto)}”<span aria-label="${x.estrelas} de 5 estrelas">${'★'.repeat(x.estrelas)}</span></blockquote>`).join('');
   }
 
-  function tudo() { desenharCategorias(); desenharLista(); desenharCarrinho(); }
+  // Redesenhar não pode tirar o foco de quem usa o teclado.
+  function desenhar() {
+    const foco = document.activeElement?.dataset?.foco;
+    if (loja) desenharVitrine();
+    desenharSacola();
+    if (foco) { const f = [...document.querySelectorAll('[data-foco]')]; (f.find((e) => e.dataset.foco === foco && !e.disabled) || f.find((e) => e.dataset.foco.slice(0, 1) === foco.slice(0, 1) && e.dataset.foco.slice(2) === foco.slice(2) && !e.disabled))?.focus({ preventScroll: true }); }
+  }
 
-  // ── cliques ──
+  let voltar = null;
+  function abrir() { voltar = document.activeElement; $('#carrinho').classList.remove('oculto'); document.body.classList.add('travado'); $('.sacola-topo button').focus(); }
+  function fechar() { $('#carrinho').classList.add('oculto'); document.body.classList.remove('travado'); voltar?.focus?.({ preventScroll: true }); }
+  const pedido = () => { const ls = linhas(); return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.x.nome} = ${reais(l.x.preco * l.q)}`).join('\n') + '\nTotal: ' + reais(ls.reduce((s, l) => s + l.x.preco * l.q, 0)); };
+  function irAoCatalogo() { const y = $('#catalogo').getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) $('#catalogo').scrollIntoView(); }
+
+  async function finalizar(b) {
+    const t = pedido().replace(/\u00a0/g, ' '), destino = loja.discord || 'https://discord.gg/9Wy7Bk85U8';
+    try { await navigator.clipboard.writeText(t); } catch { window.prompt('Copie o pedido:', t); }
+    b.textContent = 'Pedido copiado';
+    setTimeout(() => { b.textContent = 'Copiar pedido e abrir o Discord'; }, 4000);
+    if (!window.open(destino, '_blank', 'noopener')) { /* o navegador pode bloquear a aba: o texto já está copiado */ }
+  }
+
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('button, a'); if (!b) return;
-    const d = b.dataset;
-    if (d.ir) { st.cat = d.ir; st.jogo = d.jogo || null; st.busca = ''; $('#busca').value = ''; tudo(); return; }
-    if (d.cat) { st.cat = d.cat; st.jogo = null; st.busca = ''; $('#busca').value = ''; tudo(); return; }
-    if (d.jogo) { st.jogo = d.jogo; tudo(); return; }
-    if (d.p && d.v !== undefined && b.classList.contains('chip')) { st.sel[d.p] = +d.v; st.qtd[d.p] = 1; desenharLista(); return; }
-    if (d.mais) { st.qtd[d.mais] = Math.min(+d.max || 1, (st.qtd[d.mais] || 1) + 1); desenharLista(); return; }
-    if (d.menos) { st.qtd[d.menos] = Math.max(1, (st.qtd[d.menos] || 1) - 1); desenharLista(); return; }
-    if (d.add) {
-      const p = porId()[d.add], k = d.add + '|' + d.v, q = +d.q;
-      st.carrinho[k] = (st.carrinho[k] || 0) + q; st.qtd[d.add] = 1; salvarCarrinho(); tudo();
-      aviso(`${q}x ${p.nome}${p.variacoes.length > 1 ? ' (' + p.variacoes[+d.v].rotulo + ')' : ''} no carrinho`); return;
-    }
-    if (d.lmais) { st.carrinho[d.lmais]++; salvarCarrinho(); tudo(); return; }
-    if (d.lmenos) { if (--st.carrinho[d.lmenos] <= 0) delete st.carrinho[d.lmenos]; salvarCarrinho(); tudo(); return; }
-    if (d.rem) { delete st.carrinho[d.rem]; salvarCarrinho(); tudo(); return; }
-    if (b.id === 'abrir-carrinho' || b.id === 'toast-ver') { abrirCarrinho(); return; }
-    if ('fechar' in d) { fecharCarrinho(); return; }
-    if (b.id === 'copiar') {
-      const txt = textoPedido();
-      const feito = () => { b.textContent = 'Pedido copiado!'; setTimeout(() => { b.textContent = 'Copiar pedido'; }, 2500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(feito, () => prompt('Copie o pedido:', txt));
-      else prompt('Copie o pedido:', txt);
-    }
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, q = (k) => Math.min(st.sacola[k] || 0, porNome[k] ? teto(porNome[k]) : 0);
+    if (d.por) por(d.por, 1);
+    else if (d.mais) por(d.mais, q(d.mais) + 1);
+    else if (d.menos) por(d.menos, q(d.menos) - 1);
+    else if (d.tira) por(d.tira, 0);
+    else if (d.jogo) { st.jogo = d.jogo; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); irAoCatalogo(); }
+    else if (d.ver) { st.jogo = d.ver; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); $('#catalogo').scrollIntoView(); }
+    else if (d.secao !== undefined) { st.secao = d.secao; desenhar(); }
+    else if ('abrir' in d) abrir();
+    else if ('fechar' in d) fechar();
+    else if (b.id === 'finalizar') finalizar(b);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#carrinho').classList.contains('oculto')) fecharCarrinho(); });
-  document.addEventListener('change', (e) => {
-    const d = e.target.dataset, n = Math.max(1, Math.min(+e.target.max || 1, Math.floor(+e.target.value) || 1));
-    if (d.qtd) { st.qtd[d.qtd] = n; desenharLista(); }
-    if (d.lqtd) { st.carrinho[d.lqtd] = n; salvarCarrinho(); tudo(); }
+  document.addEventListener('change', (e) => { if (e.target.dataset.qtd) por(e.target.dataset.qtd, +e.target.value); });
+  document.addEventListener('keydown', (e) => {
+    if ($('#carrinho').classList.contains('oculto')) return;
+    if (e.key === 'Escape') return fechar();
+    if (e.key !== 'Tab') return;
+    const f = [...document.querySelectorAll('.sacola button:not(:disabled),.sacola a,.sacola input')].filter((x) => x.offsetParent);
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   });
-  $('#busca').addEventListener('input', (e) => { st.busca = e.target.value; desenharCategorias(); desenharLista(); });
+  $('#busca').addEventListener('input', (e) => { st.busca = e.target.value; if (loja) { desenharVitrine(); if (st.busca) irAoCatalogo(); } });
+  $('#ordem').addEventListener('change', (e) => { st.ordem = e.target.value; desenhar(); });
 
-  // ── carrega o catálogo do bot e confere de novo a cada minuto ──
+  // O bot grava loja.json; a página confere de novo a cada minuto.
   async function carregar() {
     try {
-      const r = await fetch(CATALOGO_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      const r = await fetch('loja.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      const texto = await r.text();
-      if (texto === hash) return;
-      const dados = JSON.parse(texto);
+      const novo = await r.text();
+      if (novo === texto || document.activeElement?.dataset?.qtd) return;
+      const dados = JSON.parse(novo);
       if (dados.versao !== 2 || !Array.isArray(dados.produtos)) throw new Error('formato');
-      loja = dados; hash = texto;
-      if (loja.discord) document.querySelectorAll('.link-pedido').forEach((a) => { a.href = loja.discord; });
-      salvarCarrinho(); tudo(); desenharLoja();
-    } catch (erro) {
-      if (!loja) $('#lista').innerHTML = '<div class="vazio-box"><span class="titulo" style="font-size:22px">Não consegui carregar o catálogo</span><p>Atualize a página em instantes ou veja os produtos no nosso Discord.</p><a class="btn vazado" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a></div>';
+      loja = dados; texto = novo; montar(); desenhar(); desenharLoja();
+    } catch {
+      if (!loja) $('#lista').innerHTML = '<div class="nada"><h3>O catálogo não abriu</h3><p>Verifique sua internet e atualize a página, ou veja os produtos no Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a></div>';
     }
   }
-  tudo(); carregar();
+  desenharSacola(); carregar();
   setInterval(() => { if (!document.hidden) carregar(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar(); });
 })();
