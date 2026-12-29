@@ -69,6 +69,7 @@ button:disabled{cursor:not-allowed}
 .carta-corpo{flex:1;display:flex;flex-direction:column;padding:13px 14px 14px}
 .carta b{font-weight:600;font-size:18px;line-height:1.22;overflow-wrap:anywhere}
 .carta small{color:var(--lilas);font-size:15px;margin-top:3px}.carta small.pouco{color:var(--ouro);font-weight:600}
+.carta .vende{color:var(--cetim);font-weight:600}
 .carta .valor{margin-top:auto;padding:10px 0 11px;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .carta .valor s{font-size:16px;font-weight:400;color:var(--lilas);margin-left:7px}
 .carta .leve{color:var(--jade);font-weight:600;margin:-6px 0 10px}
@@ -498,8 +499,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   // Cada opção do catálogo vira uma linha: "100 Robux" e "Icewing" são comprados do mesmo jeito.
   function montar() {
     itens = loja.produtos.flatMap((p) => p.variacoes.map((v) => ({
-      nome: v.nome, chave: normal(v.nome), preco: v.preco, de: v.de, desconto: !!v.desconto, estoque: v.estoque,
-      nota: v.obs || p.detalhe || '', foto: v.foto || (FOTOS.find(([r]) => r.test(v.nome)) || [])[1],
+      nome: v.nome, titulo: p.vendedor ? v.nome.replace(` (${p.vendedor})`, '') : v.nome, vendedor: p.vendedor || '', chave: normal(v.nome), preco: v.preco, de: v.de, desconto: !!v.desconto, estoque: v.estoque,
+      nota: v.obs || p.detalhe || '', foto: v.foto || (FOTOS.find(([r]) => r.test(p.vendedor ? v.nome.replace(` (${p.vendedor})`, '') : v.nome)) || [])[1],
       jogo: p.categoria === 'roblox' ? p.jogo : NOMES[p.categoria] || 'Outros',
       secao: p.secao || (p.categoria !== 'roblox' && p.jogo !== NOMES[p.categoria] ? p.jogo : '')
     })));
@@ -534,12 +535,12 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   }
   function cartao(x, onde) {
     const { ha, pouco, est } = estado(x), [img, luz] = arte(x);
-    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.nome)}</b><small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha && convite(x, st.sacola[x.chave] || 0) ? `<small class="leve">${convite(x, st.sacola[x.chave] || 0)}</small>` : ha && pctDe(x, st.sacola[x.chave] || 0) ? `<small class="leve">${pctDe(x, st.sacola[x.chave])}% off aplicado</small>` : ''}${ha ? controle(x, onde || 'c') : `<span class="fim">${semEstoque(x)}</span>`}</div></li>`;
+    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.titulo)}</b>${x.vendedor ? `<small class="vende">Vendido por ${esc(x.vendedor)}</small>` : ''}<small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha && convite(x, st.sacola[x.chave] || 0) ? `<small class="leve">${convite(x, st.sacola[x.chave] || 0)}</small>` : ha && pctDe(x, st.sacola[x.chave] || 0) ? `<small class="leve">${pctDe(x, st.sacola[x.chave])}% off aplicado</small>` : ''}${ha ? controle(x, onde || 'c') : `<span class="fim">${semEstoque(x)}</span>`}</div></li>`;
   }
   function linha(x) {
     const { ha, pouco, est } = estado(x);
-    const sub = [x.nota, st.busca ? x.jogo : '', est].filter(Boolean).join(', ');
-    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.nome)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : `<span class="fim">${semEstoque(x)}</span>`}</li>`;
+    const sub = [x.vendedor ? 'Vendido por ' + x.vendedor : '', x.nota, st.busca ? x.jogo : '', est].filter(Boolean).join(', ');
+    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.titulo)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : `<span class="fim">${semEstoque(x)}</span>`}</li>`;
   }
 
   function desenharVitrine() {
@@ -728,7 +729,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     $('#c-resumo').textContent = `${e.itens.length} ${e.itens.length === 1 ? 'produto' : 'produtos'}, ${reais(e.total)}`;
     trocar($('#c-itens'), e.itens.map(([p, q, v]) => `<li><span>${milhar(q)}x ${esc(p)}</span><span>${reais(v * q)}</span></li>`).join('') + (e.destino ? `<li><span>Entrega para ${esc(e.destino)}</span></li>` : ''));
     const papo = $('#papo'), noFim = papo.scrollHeight - papo.scrollTop - papo.clientHeight < 80;
-    const html = e.msgs.map(([id, de, t, fotos, em]) => `<p class="${de === 'cliente' ? 'meu' : de === 'bot' ? 'bot' : ''}">${de === 'loja' ? comLinks(t) : esc(t)}${fotos ? `<span data-midia="${id}">${chat.fotos[id] || 'Carregando foto…'}</span>` : ''}<small>${de === 'loja' ? 'Mayumi, ' : de === 'bot' ? 'Automático, ' : ''}${relogioDe(em)}</small></p>`).join('');
+    const html = e.msgs.map(([id, de, t, fotos, em]) => `<p class="${de === 'cliente' ? 'meu' : de === 'bot' ? 'bot' : ''}">${de === 'loja' ? comLinks(t) : esc(t)}${fotos ? `<span data-midia="${id}">${chat.fotos[id] || 'Carregando foto…'}</span>` : ''}<small>${de === 'loja' ? 'Mayumi Store, ' : de === 'bot' ? 'Automático, ' : ''}${relogioDe(em)}</small></p>`).join('');
     if (papo.dataset.html !== html) trocar(papo, html);
     e.msgs.filter((m) => m[3] && !(m[0] in chat.fotos)).forEach((m) => buscarFoto(m[0]));
     trocar($('#c-pix'), e.pix ? `<div class="pix">${e.pix.qr ? `<img src="${esc(e.pix.qr)}" alt="QR Code do Pix">` : ''}<strong>${reais(e.pix.total)}</strong><small>Para ${esc(e.pix.recebe)}.${e.pix.expira ? ` Vale até ${relogioDe(e.pix.expira)}. A confirmação é automática.` : ' Depois de pagar, avise aqui no chat.'}</small><button type="button" class="botao" data-pix>Copiar código Pix</button></div>` : '');
