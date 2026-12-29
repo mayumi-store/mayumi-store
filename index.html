@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayumi Store · Itens de Roblox e Free Fire</title>
-<meta name="description" content="Itens de Roblox, diamantes de Free Fire, streaming e mais. Pague com Pix e receba pelo Discord.">
+<meta name="description" content="Murder Mystery 2, Adopt Me, Robux, diamantes de Free Fire, streaming e mais. Pague com Pix e receba com acompanhamento no Discord.">
+<meta property="og:title" content="Mayumi Store">
+<meta property="og:description" content="Itens de Roblox, Robux e Free Fire com Pix automático.">
+<meta name="theme-color" content="#12040e">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +88,19 @@ section{padding:56px 0}
 .qtd{display:flex;align-items:center;border-radius:22px;border:1px solid var(--linha2)}
 .qtd button{width:40px;height:44px;border:0;background:transparent;font-size:18px}
 .qtd span{min-width:24px;text-align:center;font-weight:800}
+h3.secao{grid-column:1/-1;margin:14px 0 -4px;font-size:20px;color:#fff;display:flex;align-items:center;gap:10px}
+h3.secao small{font:600 13px Inter,sans-serif;color:var(--suave)}
+.capa-jogo{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:20px;border:1px solid var(--linha);margin-bottom:20px}
+.produto.acabou{opacity:.62}
+.qtd input{width:58px;height:44px;border:0;background:transparent;color:#fff;text-align:center;font:800 15px Inter,sans-serif;appearance:textfield;-moz-appearance:textfield}
+.qtd input::-webkit-outer-spin-button,.qtd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.linha .qtd input{height:36px;width:52px}
+.garantias{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:#f3d3e4;padding:0;margin:0;list-style:none}
+.garantias li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:7px}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.nota{margin:0;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--linha)}
+.nota b{color:var(--ouro);letter-spacing:2px}.nota p{margin:8px 0 0;color:#f3d3e4}
+.minimo{font-size:13px;font-weight:600;color:var(--ouro)}
 .vazio-box{padding:40px 24px;border-radius:20px;background:var(--card);border:1px dashed var(--linha2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .vazio-box p{color:var(--suave);max-width:460px;margin:0}
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -135,31 +151,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <div class="wrap">
 <div class="hero-texto">
 <span class="selo" style="align-self:flex-start;letter-spacing:1px">LOJA GAMER · PEDIDOS PELO DISCORD</span>
-<h1 class="titulo">Itens de Roblox e Free Fire com entrega rápida</h1>
-<p>Escolha seus itens, pague com Pix e receba dentro do jogo. Todo pedido é acompanhado pela equipe num ticket privado no Discord.</p>
+<h1 class="titulo">Itens de Roblox, Robux e Free Fire</h1>
+<p>Monte o carrinho aqui e finalize no Discord. O Pix é confirmado sozinho e você acompanha a entrega no seu ticket privado.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a class="btn" href="#catalogo" data-ir="roblox">Ver itens de Roblox</a>
+<a class="btn vazado" href="#catalogo" data-ir="robux">Robux</a>
 <a class="btn vazado" href="#catalogo" data-ir="ff">Free Fire</a>
 </div>
+<ul class="garantias"><li>Pix automático</li><li>Entrega em até 24 horas</li><li>Reembolso se não entregarmos</li></ul>
 </div>
-<div class="hero-card">
-<div class="destaque">
-<span class="selo">DESTAQUE</span>
-<img src="img/ovo-cristal.webp" alt="Ovo de Cristal">
-<span class="titulo" style="font-size:24px;font-weight:800">Ovo de Cristal</span>
-<span style="font-size:14px;color:#e8c9da">Adopt Me! · pacotes de 18</span>
-<span class="titulo" style="font-size:36px;color:var(--rosa-claro)">R$ 0,15 <small style="font:600 16px Inter,sans-serif;color:#e8c9da">cada</small></span>
-<a class="btn" style="width:100%" href="#catalogo" data-ir="roblox" data-jogo="Adopt Me">Escolher pacote</a>
-</div>
-</div>
+<div class="hero-card" id="destaque"></div>
 </div>
 </section>
 
 <section id="catalogo">
 <div class="wrap">
 <div class="cab">
-<div><h2 class="titulo">Catálogo</h2><p>Escolha a categoria, depois o jogo. Cada item mostra as opções que temos em estoque.</p></div>
-<label class="busca">Buscar item<input id="busca" type="search" placeholder="Ex.: diamantes, ovo, poção" autocomplete="off"></label>
+<div><h2 class="titulo">Catálogo</h2><p>Preços e estoque iguais aos do Discord, atualizados pelo bot da loja.</p></div>
+<label class="busca">Buscar item<input id="busca" type="search" placeholder="Ex.: Icewing, diamantes, ovo" autocomplete="off"></label>
 </div>
 <div class="categorias" id="categorias"></div>
 <div class="jogos oculto" id="jogos"></div>
@@ -172,8 +181,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <h2 class="titulo" style="margin:0 0 24px;font-size:34px">Como comprar</h2>
 <div class="passos">
 <div class="passo"><b>1</b><h3>Monte o carrinho</h3><p>Escolha a opção de cada item e confira o total.</p></div>
-<div class="passo"><b>2</b><h3>Abra o pedido no Discord</h3><p>Copie o pedido e cole no seu ticket privado. Lá você recebe o Pix com QR Code.</p></div>
-<div class="passo"><b>3</b><h3>Receba no jogo</h3><p>Depois da confirmação do Pix, a equipe entrega e posta a prova em vendas concluídas.</p></div>
+<div class="passo"><b>2</b><h3>Abra o pedido no Discord</h3><p>No canal abrir-pedido, toque em <strong>Abrir pedido</strong>, escolha <strong>Já montei no site</strong> e cole. Seu ticket privado abre com tudo somado.</p></div>
+<div class="passo"><b>3</b><h3>Pague e receba</h3><p>Toque em <strong>Quero pagar</strong> para receber o Pix. A confirmação é automática e a equipe entrega em seguida.</p></div>
 </div>
 </div>
 </section>
@@ -181,10 +190,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <section id="duvidas" style="padding-top:0">
 <div class="wrap">
 <h2 class="titulo" style="margin:0 0 20px;font-size:34px">Dúvidas frequentes</h2>
-<details><summary>Quanto tempo demora a entrega?</summary><p>A equipe entrega assim que o Pix é conferido. Fora do horário de atendimento, o pedido fica salvo e é entregue quando a equipe voltar.</p></details>
-<details><summary>Quais formas de pagamento?</summary><p>Pix, com QR Code e copia-e-cola enviados no seu ticket, no valor exato do pedido.</p></details>
+<details><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Robux por Gamepass segue também o prazo do Roblox.</p></details>
+<details class="oculto" id="faq-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
+<details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. É só pedir no próprio ticket.</p></details>
+<details><summary>O que vocês precisam para entregar?</summary><p>Roblox: seu @usuário. Robux: seu @usuário e o ID do jogo onde está o passe. Free Fire: o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
+<details><summary>Quais formas de pagamento?</summary><p>Pix, com QR Code e copia e cola enviados no seu ticket. O bot confirma o pagamento sozinho.</p></details>
 <details><summary>Como recebo itens do Adopt Me?</summary><p>Por troca dentro do jogo. Cada troca leva até 18 itens.</p></details>
 <details><summary>Os preços do site são os mesmos do Discord?</summary><p>Sim. O catálogo do site é atualizado sozinho pelo bot da loja, com o mesmo estoque e as mesmas promoções.</p></details>
+</div>
+</section>
+
+<section id="avaliacoes" class="oculto" style="padding-top:0">
+<div class="wrap">
+<div class="cab"><div><h2 class="titulo">Quem já comprou</h2><p id="media"></p></div></div>
+<div class="notas" id="notas"></div>
 </div>
 </section>
 
@@ -192,7 +211,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <div class="wrap">
 <div style="flex:999 1 480px;min-width:0">
 <h2 class="titulo">Entre no Discord da Mayumi Store</h2>
-<p style="margin:0;color:#e8c9da">Pedidos em ticket privado, intermediação segura entre jogadores, sorteios e avaliações reais de clientes.</p>
+<p style="margin:0;color:#e8c9da">Pedidos em ticket privado, canal de dúvidas com resposta na hora, intermediação entre jogadores e sorteios.</p>
 </div>
 <a class="btn link-discord" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a>
 </div>
@@ -214,9 +233,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <div class="g-rodape" id="g-rodape">
 <div style="display:flex;justify-content:space-between;font-size:14px;color:#cfa9bf"><span>Pagamento</span><span>Pix no seu ticket</span></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:700">Total</span><strong class="titulo" style="font-size:28px;color:var(--rosa-claro)" id="g-total"></strong></div>
+<span class="minimo oculto" id="g-minimo"></span>
 <button class="btn" type="button" id="copiar">Copiar pedido</button>
 <a class="btn vazado link-pedido" href="https://discord.gg/9Wy7Bk85U8">Finalizar no Discord</a>
-<span style="font-size:12px;color:var(--fraco);text-align:center">Copie o pedido, abra um ticket em abrir-pedido e cole a mensagem.</span>
+<span style="font-size:12px;color:var(--fraco);text-align:center">Copie, toque em Abrir pedido no Discord, escolha “Já montei no site” e cole.</span>
 </div>
 </aside>
 </div>
@@ -228,19 +248,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   const CATALOGO_URL = 'loja.json';
   const CATS = [
     { id: 'roblox', nome: 'Roblox', icone: 'M4 6 18 3l3 14-14 3z M10 10l4-1 1 4-4 1z' },
+    { id: 'robux', nome: 'Robux', icone: 'M12 2l8.7 5v10L12 22l-8.7-5V7z M9 9h6v6H9z' },
     { id: 'ff', nome: 'Free Fire', icone: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-6 1-8z' },
     { id: 'stream', nome: 'Streaming', icone: 'M4 5h16v12H4z M10 9l5 2-5 2z M8 21h8' },
     { id: 'outros', nome: 'Outros', icone: 'M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z' }
   ];
   const ICONES = [
     [/diamante/i, 'M6 3h12l4 6-10 12L2 9z M2 9h20 M12 21 8 9l4-6 4 6z'],
+    [/robux/i, 'M12 2l8.7 5v10L12 22l-8.7-5V7z M9 9h6v6H9z'],
+    [/snow globe|globo/i, 'M12 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M7 17h10l2 4H5z M9 12l3-4 3 4z'],
     [/pass[ea]/i, 'M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M13 7v12'],
     [/po[çc][ãa]o/i, 'M9 2h6M10 2v5L5 17a3 3 0 0 0 2.7 4h8.6A3 3 0 0 0 19 17l-5-10V2M7 14h10'],
     [/seguidor|curtida|instagram|tiktok/i, 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8'],
     [/conta/i, 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M3 22a9 9 0 0 1 18 0'],
     [/drag|pet|unic|gato|c[ãa]o/i, 'M4 20c4-1 6-4 6-8 3 0 6 2 8 5l2-1c-1-5-5-9-10-9V4L7 6 4 5l1 4c-1 3-1 7-1 11z']
   ];
-  const FUNDOS = { roblox: '#3a0d2e', ff: '#3d1410', stream: '#14213d', outros: '#1d2b33' };
+  const CAPAS = { 'Murder Mystery 2': 'mm2', robux: 'robux', ff: 'free-fire', stream: 'streaming' };
+  const FUNDOS = { robux: '#3b2a10', roblox: '#3a0d2e', ff: '#3d1410', stream: '#14213d', outros: '#1d2b33' };
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reais = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.');
@@ -254,12 +278,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     return `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${cor || '#ffd3ea'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   }
   function imagemDe(p, tam) {
-    if (/ovo/i.test(p.nome)) return `<img src="img/ovo-cristal.webp" alt="">`;
+    if (/ovo de cristal/i.test(p.nome)) return `<img src="img/ovo-cristal.webp" alt="">`;
+    if (p.jogo === 'Murder Mystery 2') return iconeSvg('M14.5 4.5 20 3l-1.5 5.5L9 18l-3-3z M5 14l5 5 M7 17l-4 4', tam);
     const achado = ICONES.find(([re]) => re.test(p.nome + ' ' + p.jogo));
     return iconeSvg(achado ? achado[1] : CATS.find((c) => c.id === p.categoria).icone, tam);
   }
   const porId = () => Object.fromEntries((loja?.produtos || []).map((p) => [p.id, p]));
   const disponivel = (v) => v.estoque === null || v.estoque === undefined || v.estoque > 0;
+  const teto = (v) => v.estoque > 0 ? v.estoque : (loja?.maximo || 99);
+  const temEstoque = (p) => p.variacoes.some(disponivel);
   const noCarrinho = (pid, vi) => st.carrinho[pid + '|' + vi] || 0;
 
   // ── catálogo ──
@@ -267,7 +294,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     const busca = normal(st.busca.trim());
     $('#categorias').innerHTML = CATS.map((c) => {
       const n = loja ? loja.produtos.filter((p) => p.categoria === c.id && p.variacoes.some(disponivel)).length : 0;
-      return `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${!busca && st.cat === c.id}">${iconeSvg(c.icone, 34, 'currentColor')}<span><b>${c.nome}</b><small>${loja ? n + (n === 1 ? ' item' : ' itens') + ' em estoque' : '…'}</small></span></button>`;
+      return `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${!busca && st.cat === c.id}">${iconeSvg(c.icone, 34, 'currentColor')}<span><b>${c.nome}</b><small>${!loja ? '…' : n ? n + (n === 1 ? ' item' : ' itens') + ' em estoque' : 'Em breve'}</small></span></button>`;
     }).join('');
     const jogos = $('#jogos');
     if (!loja || busca || st.cat !== 'roblox') { jogos.classList.add('oculto'); return; }
@@ -285,32 +312,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     if (!loja) return;
     const busca = normal(st.busca.trim());
     const itens = busca
-      ? loja.produtos.filter((p) => normal(p.nome + ' ' + p.jogo + ' ' + p.detalhe + ' ' + p.variacoes.map((v) => v.nome).join(' ')).includes(busca))
+      ? loja.produtos.filter((p) => normal(p.nome + ' ' + p.jogo + ' ' + p.detalhe + ' ' + (p.secao || '') + ' ' + p.variacoes.map((v) => v.nome).join(' ')).includes(busca))
       : loja.produtos.filter((p) => p.categoria === st.cat && (st.cat !== 'roblox' || p.jogo === st.jogo));
     if (!itens.length) {
       const titulo = busca ? `Nada encontrado para “${esc(st.busca)}”` : `${esc(st.cat === 'roblox' ? st.jogo : CATS.find((c) => c.id === st.cat).nome)}: em breve`;
       lista.innerHTML = `<div class="vazio-box"><span class="titulo" style="font-size:22px">${titulo}</span><p>Estamos sem estoque aqui agora. Use o Avise-me no Discord e o bot te chama por mensagem quando voltar.</p><a class="btn vazado" href="${esc(loja.discord)}">Avise-me no Discord</a></div>`;
       return;
     }
-    lista.innerHTML = '<div class="grade">' + itens.map((p) => {
+    // Esgotados vão para o fim, sem desfazer a ordem das seções.
+    const ordem = [...new Set(itens.map((p) => p.secao || ''))];
+    itens.sort((a, b) => (busca ? 0 : ordem.indexOf(a.secao || '') - ordem.indexOf(b.secao || '')) || temEstoque(b) - temEstoque(a));
+    const capa = !busca && (CAPAS[st.cat === 'roblox' ? st.jogo : st.cat]);
+    let secaoAtual = '';
+    lista.innerHTML = (capa ? `<img class="capa-jogo" src="img/capa-${capa}.webp" width="1200" height="400" alt="">` : '') + '<div class="grade">' + itens.map((p) => {
       const vs = p.variacoes;
       let i = st.sel[p.id];
       if (i === undefined || !vs[i] || !disponivel(vs[i])) i = Math.max(0, vs.findIndex(disponivel));
       const v = vs[i], tem = disponivel(v);
-      const maxQ = v.estoque > 0 ? Math.max(0, v.estoque - noCarrinho(p.id, i)) : 99;
+      const maxQ = Math.max(0, teto(v) - noCarrinho(p.id, i));
       const q = Math.min(st.qtd[p.id] || 1, Math.max(1, maxQ));
       const varias = vs.length > 1;
       const est = !tem ? '<span class="estoque fim">● Esgotado</span>'
         : v.estoque > 0 ? `<span class="estoque">● ${v.estoque <= 5 ? 'Só ' + v.estoque + (v.estoque === 1 ? ' unidade' : ' unidades') : 'Estoque: ' + v.estoque}</span>`
         : '<span class="estoque">● Em estoque</span>';
       const promo = vs.some((x) => x.de) ? '<span class="selo">Promoção</span>' : '';
-      return `<article class="produto">
+      const titulo = !busca && p.secao && p.secao !== secaoAtual ? `<h3 class="secao titulo">${esc(p.secao)}</h3>` : '';
+      secaoAtual = p.secao;
+      return titulo + `<article class="produto${temEstoque(p) ? '' : ' acabou'}">
 <div class="p-topo"><div class="p-img" style="background:${FUNDOS[p.categoria]}">${imagemDe(p, 42)}</div>
-<div class="p-info"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">${esc(p.jogo)}</span>${promo}</div><h3>${esc(p.nome)}</h3>${p.detalhe ? `<p>${esc(p.detalhe)}</p>` : ''}</div></div>
+<div class="p-info"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">${esc(p.jogo)}</span>${promo}</div><h3>${esc(p.nome)}</h3>${p.detalhe || v.obs ? `<p>${esc(v.obs || p.detalhe)}</p>` : ''}</div></div>
 <div class="p-vars">${varias ? '<small>ESCOLHA A OPÇÃO</small><div class="chips">' + vs.map((x, j) => `<button type="button" class="chip${disponivel(x) ? '' : ' esgotado'}" data-p="${p.id}" data-v="${j}" aria-pressed="${j === i}" ${disponivel(x) ? '' : 'disabled title="Esgotado"'}>${esc(x.rotulo)}</button>`).join('') + '</div>' : ''}${est}</div>
 <div class="p-rodape"><div class="preco">${v.de ? `<s>${reais(v.de * q)}</s>` : ''}<b>${reais(v.preco * q)}</b><small>${q > 1 ? q + ' × ' + reais(v.preco) : varias ? esc(v.rotulo) : 'por unidade'}</small></div>
-<div class="qtd"><button type="button" data-menos="${p.id}" aria-label="Menos">−</button><span>${q}</span><button type="button" data-mais="${p.id}" data-max="${maxQ}" aria-label="Mais" ${q >= maxQ ? 'disabled' : ''}>+</button></div>
-<button type="button" class="btn" style="min-height:44px;padding:0 18px;font-size:14px" data-add="${p.id}" data-v="${i}" data-q="${q}" ${tem && maxQ > 0 ? '' : 'disabled'}>${tem ? 'Adicionar' : 'Esgotado'}</button></div>
+<div class="qtd"><button type="button" data-menos="${p.id}" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" max="${Math.max(1, maxQ)}" value="${q}" data-qtd="${p.id}" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-mais="${p.id}" data-max="${maxQ}" aria-label="Mais" ${q >= maxQ ? 'disabled' : ''}>+</button></div>
+<button type="button" class="btn" style="flex:1 1 100%;min-height:44px;font-size:15px" data-add="${p.id}" data-v="${i}" data-q="${q}" ${tem && maxQ > 0 ? '' : 'disabled'}>${tem ? 'Adicionar' : 'Esgotado'}</button></div>
 </article>`;
     }).join('') + '</div>';
   }
@@ -320,7 +354,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     const ids = porId();
     return Object.entries(st.carrinho).map(([k, q]) => {
       const [pid, vi] = k.split('|'); const p = ids[pid]; const v = p && p.variacoes[+vi];
-      return p && v && q > 0 ? { k, p, v, q: v.estoque > 0 ? Math.min(q, v.estoque) : q } : null;
+      return p && v && q > 0 && disponivel(v) ? { k, p, v, q: Math.min(q, teto(v)) } : null;
     }).filter(Boolean);
   }
   function salvarCarrinho() {
@@ -335,18 +369,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     $('#g-resumo').textContent = n ? n + (n === 1 ? ' item' : ' itens') : 'Nenhum item ainda';
     $('#g-total').textContent = reais(total);
     $('#g-rodape').classList.toggle('oculto', !n);
+    const falta = (loja?.minimo || 0) - total, cheio = ls.length > 10;
+    $('#g-minimo').classList.toggle('oculto', falta <= 0 && !cheio);
+    $('#g-minimo').textContent = cheio ? 'Cada pedido aceita até 10 produtos diferentes.' : 'Pedido mínimo de ' + reais(loja?.minimo || 0) + '. Faltam ' + reais(falta) + '.';
+    $('#copiar').disabled = falta > 0 || cheio;
     $('#g-itens').innerHTML = n ? ls.map((l) => `<div class="linha">
 <div class="p-img" style="background:${FUNDOS[l.p.categoria]}">${imagemDe(l.p, 28)}</div>
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;gap:8px"><div style="flex:1;min-width:0"><div style="font-weight:700;color:#fff;font-size:15px;line-height:1.3">${esc(l.p.nome)}</div><div style="font-size:13px;color:#cfa9bf">${l.p.variacoes.length > 1 ? esc(l.v.rotulo) + ' · ' : ''}${reais(l.v.preco)}</div></div>
 <button type="button" class="lixo" data-rem="${l.k}" aria-label="Remover ${esc(l.p.nome)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
-<div style="display:flex;align-items:center;justify-content:space-between"><div class="qtd"><button type="button" data-lmenos="${l.k}" aria-label="Menos">−</button><span>${l.q}</span><button type="button" data-lmais="${l.k}" aria-label="Mais" ${l.v.estoque > 0 && l.q >= l.v.estoque ? 'disabled' : ''}>+</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><div class="qtd"><button type="button" data-lmenos="${l.k}" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" max="${teto(l.v)}" value="${l.q}" data-lqtd="${l.k}" aria-label="Quantidade de ${esc(l.p.nome)}"><button type="button" data-lmais="${l.k}" aria-label="Mais" ${l.q >= teto(l.v) ? 'disabled' : ''}>+</button></div>
 <span class="titulo" style="font-size:18px;color:var(--rosa-claro)">${reais(l.v.preco * l.q)}</span></div></div></div>`).join('')
       : `<div style="margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 0">${iconeSvg('M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6', 56, '#ff7cc0')}<b style="font-size:17px">Seu carrinho está vazio</b><span style="color:#cfa9bf;font-size:14px">Escolha uma categoria no catálogo para começar.</span><button type="button" class="btn vazado" data-fechar>Ver catálogo</button></div>`;
   }
   function textoPedido() {
     const ls = linhas();
-    return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.p.nome}${l.p.variacoes.length > 1 ? ' (' + l.v.rotulo + ')' : ''} = ${reais(l.v.preco * l.q)}`).join('\n')
+    return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.v.nome} = ${reais(l.v.preco * l.q)}`).join('\n')
       + '\nTotal: ' + reais(ls.reduce((s, l) => s + l.v.preco * l.q, 0));
   }
   let ultimoFoco = null;
@@ -354,6 +392,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   function fecharCarrinho() { $('#carrinho').classList.add('oculto'); document.body.style.overflow = ''; if (ultimoFoco) ultimoFoco.focus(); }
   let tToast;
   function aviso(t) { clearTimeout(tToast); $('#toast-texto').textContent = t; $('#toast').classList.remove('oculto'); tToast = setTimeout(() => $('#toast').classList.add('oculto'), 3500); }
+
+  // ── destaque, horário e avaliações vêm do bot ──
+  function desenharLoja() {
+    if (!loja) return;
+    const todos = loja.produtos.filter(temEstoque);
+    const p = todos.find((x) => x.variacoes.some((v) => v.de && disponivel(v))) || todos.find((x) => /snow globe box/i.test(x.nome)) || todos.find((x) => x.jogo === 'Murder Mystery 2') || todos[0];
+    if (p) {
+      const v = p.variacoes.find((x) => x.de && disponivel(x)) || p.variacoes.find(disponivel);
+      $('#destaque').innerHTML = `<div class="destaque"><span class="selo">${v.de ? 'PROMOÇÃO' : 'DESTAQUE'}</span>${imagemDe(p, 120)}<span class="titulo" style="font-size:24px">${esc(p.nome)}</span><span style="font-size:14px;color:#e8c9da">${esc(p.jogo)}${v.estoque > 0 ? ' · ' + v.estoque + ' em estoque' : ''}</span><span class="titulo" style="font-size:36px;color:var(--rosa-claro)">${reais(v.preco)}</span><a class="btn" style="width:100%" href="#catalogo" data-ir="${p.categoria}" data-jogo="${esc(p.jogo)}">Ver no catálogo</a></div>`;
+    }
+    const h = loja.horario || [];
+    $('#faq-horario').classList.toggle('oculto', !h.length);
+    $('#horario').innerHTML = h.map(esc).join('<br>') + '<br>Fora desse horário o pedido fica salvo e é entregue quando a equipe voltar.';
+    const av = loja.avaliacoes || {}, textos = av.textos || [];
+    $('#avaliacoes').classList.toggle('oculto', !textos.length);
+    $('#media').textContent = `Nota ${String(av.media).replace('.', ',')} de 5 em ${av.total} ${av.total === 1 ? 'avaliação' : 'avaliações'} feitas no Discord.`;
+    $('#notas').innerHTML = textos.map((a) => `<blockquote class="nota"><b aria-label="${a.estrelas} de 5">${'★'.repeat(a.estrelas)}${'☆'.repeat(5 - a.estrelas)}</b><p>${esc(a.texto)}</p></blockquote>`).join('');
+  }
 
   function tudo() { desenharCategorias(); desenharLista(); desenharCarrinho(); }
 
@@ -365,7 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     if (d.cat) { st.cat = d.cat; st.jogo = null; st.busca = ''; $('#busca').value = ''; tudo(); return; }
     if (d.jogo) { st.jogo = d.jogo; tudo(); return; }
     if (d.p && d.v !== undefined && b.classList.contains('chip')) { st.sel[d.p] = +d.v; st.qtd[d.p] = 1; desenharLista(); return; }
-    if (d.mais) { st.qtd[d.mais] = Math.min(+d.max || 99, (st.qtd[d.mais] || 1) + 1); desenharLista(); return; }
+    if (d.mais) { st.qtd[d.mais] = Math.min(+d.max || 1, (st.qtd[d.mais] || 1) + 1); desenharLista(); return; }
     if (d.menos) { st.qtd[d.menos] = Math.max(1, (st.qtd[d.menos] || 1) - 1); desenharLista(); return; }
     if (d.add) {
       const p = porId()[d.add], k = d.add + '|' + d.v, q = +d.q;
@@ -385,6 +441,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#carrinho').classList.contains('oculto')) fecharCarrinho(); });
+  document.addEventListener('change', (e) => {
+    const d = e.target.dataset, n = Math.max(1, Math.min(+e.target.max || 1, Math.floor(+e.target.value) || 1));
+    if (d.qtd) { st.qtd[d.qtd] = n; desenharLista(); }
+    if (d.lqtd) { st.carrinho[d.lqtd] = n; salvarCarrinho(); tudo(); }
+  });
   $('#busca').addEventListener('input', (e) => { st.busca = e.target.value; desenharCategorias(); desenharLista(); });
 
   // ── carrega o catálogo do bot e confere de novo a cada minuto ──
@@ -398,7 +459,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       if (dados.versao !== 2 || !Array.isArray(dados.produtos)) throw new Error('formato');
       loja = dados; hash = texto;
       if (loja.discord) document.querySelectorAll('.link-pedido').forEach((a) => { a.href = loja.discord; });
-      salvarCarrinho(); tudo();
+      salvarCarrinho(); tudo(); desenharLoja();
     } catch (erro) {
       if (!loja) $('#lista').innerHTML = '<div class="vazio-box"><span class="titulo" style="font-size:22px">Não consegui carregar o catálogo</span><p>Atualize a página em instantes ou veja os produtos no nosso Discord.</p><a class="btn vazado" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a></div>';
     }
