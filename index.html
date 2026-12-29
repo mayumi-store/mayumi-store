@@ -71,7 +71,9 @@ button:disabled{cursor:not-allowed}
 .carta small{color:var(--lilas);font-size:15px;margin-top:3px}.carta small.pouco{color:var(--ouro);font-weight:600}
 .carta .valor{margin-top:auto;padding:10px 0 11px;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .carta .valor s{font-size:16px;font-weight:400;color:var(--lilas);margin-left:7px}
+.carta .leve{color:var(--jade);font-weight:600;margin:-6px 0 10px}
 .carta .por,.carta .passo-q{width:100%}
+.sacola .leve{grid-column:1/-1;font-size:16px;font-weight:600;color:#17633a}
 .carta .por{background:var(--cetim);color:#35092b;box-shadow:none}.carta .por:hover{background:#ffc3dd}
 .carta .passo-q{background:var(--marfim)}.carta .passo-q button{width:42px}.carta .passo-q input{flex:1;width:0}
 .carta .fim{height:42px;display:flex;align-items:center;justify-content:center;color:var(--lilas)}
@@ -352,6 +354,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no próprio ticket.</p></details>
 <details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. Para Robux, seu @usuário e o ID do jogo onde está o passe. Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
 <details><summary>Como recebo itens do Adopt Me?</summary><p>Por troca dentro do jogo. Cada troca leva até 18 itens.</p></details>
+<details><summary>Tem desconto comprando mais?</summary><p id="d-desconto">Os itens com desconto por quantidade mostram isso no próprio cartão.</p></details>
 <details><summary>O preço do site é o mesmo do Discord?</summary><p>Sim. O bot da loja atualiza os dois com o mesmo preço, estoque e promoção.</p></details>
 </div>
 </div></section>
@@ -416,13 +419,21 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   // Cada opção do catálogo vira uma linha: "100 Robux" e "Icewing" são comprados do mesmo jeito.
   function montar() {
     itens = loja.produtos.flatMap((p) => p.variacoes.map((v) => ({
-      nome: v.nome, chave: normal(v.nome), preco: v.preco, de: v.de, estoque: v.estoque,
+      nome: v.nome, chave: normal(v.nome), preco: v.preco, de: v.de, desconto: !!v.desconto, estoque: v.estoque,
       nota: v.obs || p.detalhe || '', foto: v.foto || (FOTOS.find(([r]) => r.test(v.nome)) || [])[1],
       jogo: p.categoria === 'roblox' ? p.jogo : NOMES[p.categoria] || 'Outros',
       secao: p.secao || (p.categoria !== 'roblox' && p.jogo !== NOMES[p.categoria] ? p.jogo : '')
     })));
     porNome = Object.fromEntries(itens.map((x) => [x.chave, x]));
   }
+  // Mesma conta do bot (desconto_quantidade): 18 ou mais do mesmo item, 50 ou mais.
+  const pctDe = (x, q) => x.desconto ? (loja.faixas || []).reduce((m, [n, p]) => (q >= n ? Math.max(m, p) : m), 0) : 0;
+  const corte = (x, q) => Math.floor((x.preco * q * pctDe(x, q) + 50) / 100);
+  const somaDe = (l) => l.x.preco * l.q - corte(l.x, l.q);
+  const convite = (x, q) => { const f = x.desconto && (loja.faixas || []).find(([n]) => q < n && teto(x) >= n); return f ? `Leve ${f[0]} e ganhe ${f[1]}% off` : ''; };
+  // "Passe de janeiro" esgotado antes de janeiro ainda vai chegar.
+  const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const semEstoque = (x) => { const m = MESES.findIndex((n) => x.chave.includes('passe de ' + n)); return m >= 0 && m === (new Date().getMonth() + 1) % 12 ? 'Em breve' : 'Esgotado'; };
   const linhas = () => Object.entries(st.sacola).map(([k, q]) => ({ x: porNome[k], k, q })).filter((l) => l.x && tem(l.x)).map((l) => ({ ...l, q: Math.min(l.q, teto(l.x)) }));
 
   function por(k, q) {
@@ -444,12 +455,12 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   }
   function cartao(x, onde) {
     const { ha, pouco, est } = estado(x), [img, luz] = arte(x);
-    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.nome)}</b><small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha ? controle(x, onde || 'c') : '<span class="fim">Esgotado</span>'}</div></li>`;
+    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.nome)}</b><small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha && convite(x, st.sacola[x.chave] || 0) ? `<small class="leve">${convite(x, st.sacola[x.chave] || 0)}</small>` : ha && pctDe(x, st.sacola[x.chave] || 0) ? `<small class="leve">${pctDe(x, st.sacola[x.chave])}% off aplicado</small>` : ''}${ha ? controle(x, onde || 'c') : `<span class="fim">${semEstoque(x)}</span>`}</div></li>`;
   }
   function linha(x) {
     const { ha, pouco, est } = estado(x);
     const sub = [x.nota, st.busca ? x.jogo : '', est].filter(Boolean).join(', ');
-    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.nome)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : '<span class="fim">Esgotado</span>'}</li>`;
+    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.nome)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : `<span class="fim">${semEstoque(x)}</span>`}</li>`;
   }
 
   function desenharVitrine() {
@@ -511,14 +522,14 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   }
 
   function desenharSacola() {
-    const ls = linhas(), total = ls.reduce((s, l) => s + l.x.preco * l.q, 0), n = ls.reduce((s, l) => s + l.q, 0);
+    const ls = linhas(), total = ls.reduce((s, l) => s + somaDe(l), 0), n = ls.reduce((s, l) => s + l.q, 0);
     document.body.classList.toggle('com-itens', n > 0);
     $('.abre-carrinho').classList.toggle('cheio', n > 0);
     $('#topo-total').innerHTML = n ? `Sacola <span class="so-pc">${reais(total)}</span>` : 'Sacola';
     $('#barra-itens').textContent = `Ver sacola (${milhar(n)})`; $('#barra-total').textContent = reais(total);
     $('#vazia').classList.toggle('oculto', n > 0); $('#s-pe').classList.toggle('oculto', !n); $('#s-itens').classList.toggle('oculto', !n);
     $('#s-total').textContent = reais(total);
-    $('#s-itens').innerHTML = ls.map(({ x, q }) => `<li><b>${esc(x.nome)}</b>${controle(x, 's')}<span class="soma">${reais(x.preco * q)}${q > 1 ? ` <span class="cada">(${reais(x.preco)} cada)</span>` : ''}</span><button type="button" class="tira" data-tira="${esc(x.chave)}" aria-label="Remover ${esc(x.nome)}">Remover</button></li>`).join('');
+    $('#s-itens').innerHTML = ls.map(({ x, q }) => `<li><b>${esc(x.nome)}</b>${controle(x, 's')}<span class="soma">${reais(somaDe({ x, q }))}${q > 1 ? ` <span class="cada">(${reais(x.preco)} cada)</span>` : ''}</span><button type="button" class="tira" data-tira="${esc(x.chave)}" aria-label="Remover ${esc(x.nome)}">Remover</button>${corte(x, q) || convite(x, q) ? `<span class="leve">${[corte(x, q) ? `${pctDe(x, q)}% off, você economiza ${reais(corte(x, q))}` : '', convite(x, q)].filter(Boolean).join('. ')}</span>` : ''}</li>`).join('');
     const falta = (loja?.minimo || 0) - total, demais = ls.length > 10;
     $('#s-aviso').textContent = demais ? 'Cada pedido leva até 10 produtos diferentes. Remova alguns para continuar.' : `O pedido mínimo é ${reais(loja?.minimo || 0)}. Faltam ${reais(falta)}.`;
     $('#s-aviso').classList.toggle('oculto', !demais && falta <= 0);
@@ -530,6 +541,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     const p = itens.find((x) => x.de && tem(x));
     $('#promo').classList.toggle('oculto', !p);
     if (p) $('#promo').innerHTML = `<div class="folha"><strong>${esc(p.nome)} por ${reais(p.preco)}</strong><span>Antes <s>${reais(p.de)}</s>${p.estoque > 0 ? `. Restam ${milhar(p.estoque)}.` : '.'}</span><button type="button" data-ver="${esc(p.jogo)}">Aproveitar</button></div>`;
+    const fx = (loja.faixas || []).map(([n, p]) => `${n} ou mais do mesmo item: ${p}% off`).join('. ');
+    $('#d-desconto').textContent = (fx ? `Sim, nos itens do Adopt Me. ${fx}. O desconto entra sozinho na sacola e no ticket.` : 'No momento, não.') + (loja.minimo ? ` O pedido mínimo da loja é ${reais(loja.minimo)}.` : '');
     const h = loja.horario || [];
     if (h.length) $('#rodape-horario').innerHTML = h.map(esc).join('<br>');
     $('#d-horario').classList.toggle('oculto', !h.length);
@@ -555,7 +568,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   let voltar = null;
   function abrir() { voltar = document.activeElement; $('#carrinho').classList.remove('oculto'); document.body.classList.add('travado'); $('.sacola-topo button').focus(); }
   function fechar() { $('#carrinho').classList.add('oculto'); document.body.classList.remove('travado'); voltar?.focus?.({ preventScroll: true }); }
-  const pedido = () => { const ls = linhas(); return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.x.nome} = ${reais(l.x.preco * l.q)}`).join('\n') + '\nTotal: ' + reais(ls.reduce((s, l) => s + l.x.preco * l.q, 0)); };
+  const pedido = () => { const ls = linhas(); return 'Pedido pelo site Mayumi Store:\n' + ls.map((l) => `${l.q}x ${l.x.nome} = ${reais(somaDe(l))}`).join('\n') + '\nTotal: ' + reais(ls.reduce((s, l) => s + somaDe(l), 0)); };
   function irAoCatalogo() { const y = $('#catalogo').getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) $('#catalogo').scrollIntoView(); }
 
   async function finalizar(b) {
