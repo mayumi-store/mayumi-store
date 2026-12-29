@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayumi Store: itens de Roblox, Robux e Free Fire</title>
-<meta name="description" content="Murder Mystery 2, Adopt Me, Robux e diamantes de Free Fire. Monte o pedido aqui, pague com Pix e receba com acompanhamento no Discord.">
+<meta name="description" content="Murder Mystery 2, Adopt Me, Robux e diamantes de Free Fire. Monte o pedido aqui, pague com Pix e receba com acompanhamento pelo site ou pelo Discord.">
 <meta property="og:title" content="Mayumi Store">
 <meta property="og:description" content="Itens de Roblox, Robux e Free Fire com Pix automático.">
 <meta property="og:image" content="https://mayumi-store.github.io/mayumi-store/img/compartilhar.webp">
@@ -226,6 +226,53 @@ footer .legal{grid-column:1/-1;max-width:none;margin:0;padding-top:20px;border-t
 .vazia p{margin:8px 0 22px}
 .barra{display:none}
 
+/* chat do pedido */
+.sacola .botao.leveza{background:none;color:#8e205b;box-shadow:inset 0 0 0 1.5px #8e205b}.sacola .botao.leveza:hover{background:#f6d5df}
+.conversa{flex:1;min-height:0;display:flex;flex-direction:column}
+.ficha{flex:1;overflow-y:auto;padding:4px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.ficha label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.ficha label small,.nota-chat{font-weight:400;font-size:16px;color:#5c2f4b}
+.ficha input,.ficha textarea,.escreve textarea,.estrelar textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #b98aa0;border-radius:6px;background:#fffafa;color:#35092b}
+.ficha textarea,.estrelar textarea{min-height:74px;resize:vertical}
+.situacao{margin:0 24px 12px;padding:11px 14px;border-radius:6px;background:#f6d5df;font-weight:600}
+.situacao.boa{background:#cfe8d6;color:#0f4527}
+.pedido-r{margin:0 24px 10px;border-color:#dcb7c4}
+.pedido-r summary{padding:8px 34px 10px 0;font-size:18px;font-variant-numeric:lining-nums}
+.pedido-r summary::after{color:#8e205b;top:3px}
+.pedido-r ul{list-style:none;margin:0;padding:0 0 12px;max-height:150px;overflow-y:auto}
+.pedido-r li{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.papo{flex:1;min-height:90px;margin-bottom:12px;overflow-y:auto;padding:6px 24px 14px;display:flex;flex-direction:column;gap:8px}
+.papo p{max-width:84%;padding:9px 13px;border-radius:12px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4}
+.papo p.meu{align-self:flex-end;background:#8e205b;color:#fff}
+.papo p.bot{background:#f4dbe3}
+.papo small{display:block;margin-top:3px;font-size:14px;opacity:.75}
+.papo a{color:inherit}
+.papo img,.papo video{display:block;max-width:100%;max-height:300px;border-radius:8px;margin-top:4px}
+.pix{margin:0 24px 14px;padding:14px;border-radius:12px;background:#fff;display:grid;grid-template-columns:132px 1fr;gap:6px 16px;align-items:center}
+.pix img{width:132px;height:132px;grid-row:span 3}
+.pix strong{font:700 27px/1 Gelasio,Georgia,serif;font-variant-numeric:lining-nums}
+.pix small{font-size:15px;color:#5c2f4b;line-height:1.35}
+.sacola .pix .botao{min-height:44px;padding:0 12px}
+.acoes{padding:0 24px 12px;display:flex;flex-wrap:wrap;gap:10px}
+.acoes .botao{flex:1 1 150px;min-height:46px;padding:0 12px}
+.acoes:empty{display:none}
+.estrelar{margin:0 24px 16px;display:flex;flex-direction:column;gap:12px}
+.estrelas{display:flex;gap:4px}
+.estrelas button{width:48px;height:48px;border:0;background:none;font-size:34px;line-height:1;color:#b98aa0}
+.estrelas button[aria-pressed=true]{color:#b06f00}
+.escreve{display:flex;gap:10px;align-items:flex-end;padding:12px 24px 18px;border-top:1px solid #dcb7c4}
+.escreve textarea{height:48px;max-height:120px;resize:none}
+.sacola .escreve .botao{width:auto;flex:none;min-height:48px;padding:0 20px}
+.chat-pe{display:flex;gap:18px;padding:0 24px 14px;font-size:16px}
+.chat-pe button,.ficha .voltar{border:0;background:none;padding:4px 0;color:#8e205b;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.erro-chat{margin:0 24px 12px;font-weight:600;color:#8e205b}
+.ficha .erro-chat{margin:0}
+.ajuda.pedido{border:0;font-size:17px!important;width:auto!important;padding:0 18px!important;gap:9px!important;background:var(--cetim);color:#35092b}
+.ajuda.pedido i{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#8e205b;color:#fff;font:700 15px/24px "Source Sans 3",sans-serif;text-align:center}
+.com-pedido a.ajuda{display:none}
+@media (max-width:760px){.com-itens .ajuda.pedido{display:flex;bottom:72px}.papo p{max-width:90%}.situacao,.pedido-r,.pix,.estrelar,.erro-chat{margin-left:18px;margin-right:18px}.ficha,.papo,.acoes,.escreve,.chat-pe{padding-left:18px;padding-right:18px}}
+@media (max-height:700px){.pix img{width:96px;height:96px}.pix{grid-template-columns:96px 1fr;padding:10px}}
+
 .mm{display:block}
 @media (max-width:1180px){.menu{display:none}.busca{max-width:420px}}
 @media (max-width:1020px){.garantia ul{grid-template-columns:1fr 1fr}.itens{grid-template-columns:1fr}}
@@ -296,7 +343,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <img class="capa-arte" src="img/capa.webp" alt="" width="702" height="724">
 <div class="capa-texto">
 <h1>Itens de Roblox, Robux e Free Fire no Pix</h1>
-<p>Escolha aqui, pague pelo Discord e acompanhe a entrega no seu ticket privado.</p>
+<p>Escolha, pague no Pix e combine a entrega no chat com a gente. Também dá para comprar pelo Discord.</p>
 <div class="capa-acoes"><a class="botao" href="#catalogo">Ver catálogo</a><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Entrar no Discord</a></div>
 <a class="capa-nota oculto" id="capa-nota" href="#clientes"></a>
 <span class="aberto oculto"></span>
@@ -307,7 +354,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <section class="promo oculto" id="promo" aria-label="Promoção"></section>
 
 <section class="garantia" aria-label="Garantias"><ul class="folha">
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Pix automático</b>Confirmado sozinho no ticket</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Pix automático</b>Confirmado sozinho na hora</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3.5 2"/></svg><span><b>Entrega em até 24 horas</b>No horário de atendimento</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.6 3.1 7.8 7.5 9 4.4-1.2 7.5-4.4 7.5-9V6z M8.7 12l2.3 2.3 4.4-4.6"/></svg><span><b>Sem senha do jogo</b>Pedimos só seu usuário ou ID</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h11a5 5 0 0 1 0 10H9 M8 5.5l-4 4 4 4"/></svg><span><b>Reembolso</b>Se o item não for entregue</span></li>
@@ -339,20 +386,22 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <div class="compra-texto"><h2>Como comprar</h2>
 <ol>
 <li><div><b>Monte a sacola</b><span>Escolha os itens e as quantidades. O total aparece na hora.</span></div></li>
-<li><div><b>Cole o pedido no Discord</b><span>No canal abrir-pedido, toque em Abrir pedido, escolha “Já montei no site” e cole. Seu ticket abre com tudo somado.</span></div></li>
-<li><div><b>Pague o Pix e receba</b><span>Toque em Quero pagar no ticket. O pagamento é confirmado sozinho e a entrega sai em até 24 horas, no horário de atendimento.</span></div></li>
+<li><div><b>Compre pelo site ou pelo Discord</b><span>No site, diga seu usuário do jogo e o chat do pedido abre na hora, sem cadastro. Se preferir o Discord, copie o pedido e cole no canal abrir-pedido.</span></div></li>
+<li><div><b>Pague o Pix e receba</b><span>O pagamento é confirmado sozinho e a entrega é combinada no chat, em até 24 horas, no horário de atendimento.</span></div></li>
+<li><div><b>Avalie sua compra</b><span>Depois da entrega, dê suas estrelas no próprio chat. A avaliação aparece aqui no site.</span></div></li>
 </ol></div>
 </div></section>
 
 <section class="clientes oculto" id="clientes"><div class="folha"><div class="faixa-topo" style="margin:0"><h2>O que os clientes dizem</h2><div class="setas"><button type="button" data-rola="falas" data-lado="-1" aria-label="Anteriores">←</button><button type="button" data-rola="falas" data-lado="1" aria-label="Próximas">→</button></div></div><p id="media"></p><div class="trilho falas" id="falas"></div></div></section>
 
 <section class="duvidas" id="duvidas"><div class="folha">
-<div class="lado"><h2>Dúvidas</h2><p>Não achou a resposta? Pergunte no canal de dúvidas do Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Abrir o Discord</a></div>
+<div class="lado"><h2>Dúvidas</h2><p>Não achou a resposta? Se já tem um pedido, pergunte no chat dele. Se não, use o canal de dúvidas do Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Abrir o Discord</a></div>
 <div>
 <details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Robux por Gamepass segue também o prazo do Roblox.</p></details>
 <details class="oculto" id="d-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
-<details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no próprio ticket.</p></details>
+<details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no chat do pedido ou no seu ticket.</p></details>
 <details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. Para Robux, seu @usuário e o ID do jogo onde está o passe. Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
+<details><summary>Preciso ter conta no Discord?</summary><p>Não. Você pode comprar, pagar e falar com a gente pelo chat do site. Guarde o link do pedido para voltar à conversa em outro aparelho.</p></details>
 <details><summary>Como recebo itens do Adopt Me?</summary><p>Por troca dentro do jogo. Cada troca leva até 18 itens.</p></details>
 <details><summary>Tem desconto comprando mais?</summary><p id="d-desconto">Os itens com desconto por quantidade mostram isso no próprio cartão.</p></details>
 <details><summary>O preço do site é o mesmo do Discord?</summary><p>Sim. O bot da loja atualiza os dois com o mesmo preço, estoque e promoção.</p></details>
@@ -361,10 +410,10 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 </main>
 
 <footer><div class="folha">
-<div><a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a><p>Itens de Roblox, Robux e Free Fire com atendimento no Discord.</p></div>
+<div><a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a><p>Itens de Roblox, Robux e Free Fire com atendimento no site e no Discord.</p></div>
 <nav aria-label="Loja"><h3>Loja</h3><a href="#jogos-capas">Jogos</a><a href="#como-comprar">Como comprar</a><a href="#clientes">Avaliações</a><a href="#duvidas">Dúvidas</a></nav>
 <nav aria-label="Redes"><h3>Redes</h3><a href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@mayumi_01oficial" target="_blank" rel="noopener">TikTok</a><span>GGMAX: Mayumi_01</span></nav>
-<div><h3>Atendimento</h3><p id="rodape-horario">Pelo Discord</p></div>
+<div><h3>Atendimento</h3><p id="rodape-horario">Pelo site e pelo Discord</p></div>
 <p class="legal">Loja independente, sem vínculo com a Roblox Corporation ou a Garena.</p>
 </div></footer>
 
@@ -381,8 +430,38 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <div class="sacola-pe" id="s-pe">
 <div class="sacola-total"><span>Total no Pix</span><strong id="s-total"></strong></div>
 <p class="aviso oculto" id="s-aviso"></p>
+<button class="botao oculto" type="button" id="comprar-site">Comprar pelo site</button>
 <button class="botao" type="button" id="finalizar">Copiar pedido e abrir o Discord</button>
 <p id="s-dica">No canal abrir-pedido: Abrir pedido, “Já montei no site” e cole. Primeira vez? <a href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Entre no servidor</a> antes.</p>
+</div>
+</aside>
+</div>
+
+<button class="ajuda pedido oculto" type="button" data-chat>Meu pedido<i class="oculto" id="novas"></i></button>
+<div id="chat" class="oculto">
+<button class="fundo" type="button" data-fecha-chat tabindex="-1" aria-label="Fechar pedido"></button>
+<aside class="sacola" role="dialog" aria-modal="true" aria-labelledby="c-titulo">
+<div class="sacola-topo"><h2 id="c-titulo">Seu pedido</h2><button type="button" data-fecha-chat aria-label="Fechar pedido">×</button></div>
+<form class="ficha oculto" id="ficha" novalidate>
+<p class="nota-chat">Sem cadastro. O chat com a loja abre na hora e o Pix aparece nele.</p>
+<label>Seu nome ou apelido<input id="f-nome" maxlength="24" autocomplete="nickname" required></label>
+<label><span id="f-rotulo">Seu usuário do Roblox</span><input id="f-destino" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required><small id="f-ajuda"></small></label>
+<label>Observação (opcional)<textarea id="f-obs" maxlength="300" placeholder="Ex.: posso receber depois das 18h"></textarea></label>
+<div class="sacola-total"><span id="f-itens"></span><strong id="f-total"></strong></div>
+<p class="erro-chat oculto" id="f-erro" role="alert"></p>
+<button class="botao" type="submit" id="f-enviar">Abrir meu pedido</button>
+<p class="nota-chat">Nunca pedimos a senha da sua conta do jogo.</p>
+</form>
+<div class="conversa oculto" id="conversa">
+<div class="situacao" id="c-situacao" role="status"></div>
+<details class="pedido-r"><summary id="c-resumo"></summary><ul id="c-itens"></ul></details>
+<div class="papo" id="papo" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
+<div id="c-pix"></div>
+<div id="c-avaliar"></div>
+<p class="erro-chat oculto" id="c-erro" role="alert"></p>
+<div class="acoes" id="c-acoes"></div>
+<form class="escreve" id="escreve"><label class="so-leitor" for="c-texto">Mensagem</label><textarea id="c-texto" maxlength="1000" rows="1" placeholder="Escreva sua mensagem"></textarea><button class="botao" type="submit">Enviar</button></form>
+<div class="chat-pe"><button type="button" id="c-link">Copiar link deste pedido</button></div>
 </div>
 </aside>
 </div>
@@ -533,7 +612,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     const falta = (loja?.minimo || 0) - total, demais = ls.length > 10;
     $('#s-aviso').textContent = demais ? 'Cada pedido leva até 10 produtos diferentes. Remova alguns para continuar.' : `O pedido mínimo é ${reais(loja?.minimo || 0)}. Faltam ${reais(falta)}.`;
     $('#s-aviso').classList.toggle('oculto', !demais && falta <= 0);
-    $('#finalizar').disabled = demais || falta > 0;
+    $('#finalizar').disabled = $('#comprar-site').disabled = demais || falta > 0;
+    $('#comprar-site').textContent = chat.e?.etapa === 'aberto' ? 'Atualizar meu pedido' : 'Comprar pelo site';
   }
 
   function desenharLoja() {
@@ -574,9 +654,167 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   async function finalizar(b) {
     const t = pedido().replace(/\u00a0/g, ' '), destino = loja.discord || 'https://discord.gg/9Wy7Bk85U8';
     try { await navigator.clipboard.writeText(t); } catch { window.prompt('Copie o pedido:', t); }
-    b.textContent = 'Pedido copiado';
-    setTimeout(() => { b.textContent = 'Copiar pedido e abrir o Discord'; }, 4000);
+    b.textContent = 'Pedido copiado'; $('#s-dica').classList.remove('oculto');
+    setTimeout(() => { b.textContent = chat.vivo ? 'Prefiro comprar pelo Discord' : 'Copiar pedido e abrir o Discord'; }, 4000);
     if (!window.open(destino, '_blank', 'noopener')) { /* o navegador pode bloquear a aba: o texto já está copiado */ }
+  }
+
+
+  /* ── Compra e chat pelo site ── */
+  const chat = { base: null, chave: mem.get('mayumi-pedido', null), e: null, erro: '', ocupado: false, lidas: mem.get('mayumi-lidas', 0), estrelas: 0, fotos: {}, relogio: 0, ultimo: '', voltar: null };
+  const titulo = document.title;
+  const chatAberto = () => !$('#chat').classList.contains('oculto');
+  const encerrado = () => !chat.e || ['concluido', 'cancelado'].includes(chat.e.etapa);
+  const novaChave = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(30)))).replace(/\+/g, '-').replace(/\//g, '_');
+
+  async function chamar(acao, dados = {}, chave = chat.chave) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+    try {
+      const r = await fetch(chat.base + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, chave, ...dados }), signal: c.signal });
+      return await r.json();
+    } catch { return { ok: false, rede: true, erro: 'Sem conexão com a loja. Confira sua internet e tente de novo.' }; } finally { clearTimeout(t); }
+  }
+  // O botão só aparece quando o chat responde; sem ele, a compra pelo Discord continua igual.
+  async function conferirChat() {
+    if (!loja?.chat || !/^https:\/\/[\w.-]+$|^http:\/\/localhost:\d+$/.test(loja.chat)) return;
+    let vivo = false;
+    try { vivo = (await (await fetch(loja.chat + '/api/ok', { cache: 'no-store' })).json()).ok; } catch {}
+    const antes = chat.base; chat.base = loja.chat; chat.vivo = vivo;
+    $('#comprar-site').classList.toggle('oculto', !vivo);
+    $('#finalizar').classList.toggle('leveza', vivo);
+    if (!$('#finalizar').textContent.startsWith('Pedido')) $('#finalizar').textContent = vivo ? 'Prefiro comprar pelo Discord' : 'Copiar pedido e abrir o Discord';
+    $('#s-dica').classList.toggle('oculto', vivo);
+    if (!antes && chat.chave) atualizarChat();
+  }
+  function mostrarBotaoPedido() {
+    const ha = !!(chat.chave && chat.e);
+    $('.ajuda.pedido').classList.toggle('oculto', !ha); document.body.classList.toggle('com-pedido', ha);
+    const n = ha ? chat.e.msgs.filter((m) => m[1] !== 'cliente' && m[0] > chat.lidas).length : 0;
+    $('#novas').textContent = n; $('#novas').classList.toggle('oculto', !n);
+    document.title = n ? `(${n}) Mensagem da Mayumi Store` : titulo;
+  }
+  function receber(r) {
+    if (r.sumiu) { chat.chave = chat.e = null; mem.set('mayumi-pedido', null); mostrarBotaoPedido(); if (chatAberto()) fecharChat(); return false; }
+    if (r.ok) { chat.e = r; chat.erro = ''; } else if (r.erro) chat.erro = r.erro;
+    desenharChat(); return !!r.ok;
+  }
+  async function atualizarChat() {
+    clearTimeout(chat.relogio);
+    if (!chat.base || !chat.chave) return;
+    if (!chat.ocupado) { const k = chat.chave, r = await chamar('ver'); if (k === chat.chave && !chat.ocupado && (r.ok || r.sumiu)) receber(r); }
+    if (!chat.chave) return;
+    const fim = encerrado() && !(chat.e?.etapa === 'concluido' && !chat.e.avaliou);
+    clearTimeout(chat.relogio);
+    chat.relogio = setTimeout(atualizarChat, document.hidden ? 20000 : fim ? 60000 : chatAberto() ? 4000 : 12000);
+  }
+  async function agir(acao, dados) {
+    if (chat.ocupado) return false;
+    chat.ocupado = true; chat.erro = ''; desenharChat();
+    const r = await chamar(acao, dados);
+    chat.ocupado = false; const ok = receber(r); atualizarChat(); return ok;
+  }
+
+  const FASES = { aberto: 'Confira os itens e gere o Pix', pix: 'Aguardando o Pix', pago: 'Pago! Agora é só combinar a entrega', concluido: 'Pedido entregue', cancelado: 'Pedido encerrado' };
+  const relogioDe = (s) => new Date(s * 1000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const comLinks = (t) => esc(t).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+  const trocar = (el, html) => { if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; } };
+
+  function desenharChat() {
+    mostrarBotaoPedido();
+    if (!chatAberto() || $('#conversa').classList.contains('oculto') || !chat.e) return;
+    const e = chat.e, oc = chat.ocupado ? 'disabled' : '';
+    $('#c-titulo').textContent = 'Pedido ' + e.pedido;
+    $('#c-situacao').textContent = FASES[e.etapa]; $('#c-situacao').classList.toggle('boa', ['pago', 'concluido'].includes(e.etapa));
+    $('#c-resumo').textContent = `${e.itens.length} ${e.itens.length === 1 ? 'produto' : 'produtos'}, ${reais(e.total)}`;
+    trocar($('#c-itens'), e.itens.map(([p, q, v]) => `<li><span>${milhar(q)}x ${esc(p)}</span><span>${reais(v * q)}</span></li>`).join('') + (e.destino ? `<li><span>Entrega para ${esc(e.destino)}</span></li>` : ''));
+    const papo = $('#papo'), noFim = papo.scrollHeight - papo.scrollTop - papo.clientHeight < 80;
+    const html = e.msgs.map(([id, de, t, fotos, em]) => `<p class="${de === 'cliente' ? 'meu' : de === 'bot' ? 'bot' : ''}">${de === 'loja' ? comLinks(t) : esc(t)}${fotos ? `<span data-midia="${id}">${chat.fotos[id] || 'Carregando foto…'}</span>` : ''}<small>${de === 'loja' ? 'Mayumi, ' : de === 'bot' ? 'Automático, ' : ''}${relogioDe(em)}</small></p>`).join('');
+    if (papo.dataset.html !== html) trocar(papo, html);
+    e.msgs.filter((m) => m[3] && !(m[0] in chat.fotos)).forEach((m) => buscarFoto(m[0]));
+    trocar($('#c-pix'), e.pix ? `<div class="pix">${e.pix.qr ? `<img src="${esc(e.pix.qr)}" alt="QR Code do Pix">` : ''}<strong>${reais(e.pix.total)}</strong><small>Para ${esc(e.pix.recebe)}.${e.pix.expira ? ` Vale até ${relogioDe(e.pix.expira)}. A confirmação é automática.` : ' Depois de pagar, avise aqui no chat.'}</small><button type="button" class="botao" data-pix>Copiar código Pix</button></div>` : '');
+    trocar($('#c-acoes'), e.etapa === 'aberto' ? `<button type="button" class="botao" data-acao="pagar" ${oc}>${chat.ocupado ? 'Aguarde…' : 'Gerar Pix'}</button><button type="button" class="botao leveza" data-acao="trocar" ${oc}>Trocar itens</button><button type="button" class="botao leveza" data-acao="cancelar" ${oc}>Cancelar pedido</button>` : e.etapa === 'cancelado' || (e.etapa === 'concluido' && e.avaliou) ? '<button type="button" class="botao" data-acao="novo">Fazer outro pedido</button>' : '');
+    const avalia = e.etapa === 'concluido' && !e.avaliou;
+    if (avalia && !$('#c-avaliar').firstChild) $('#c-avaliar').innerHTML = `<form class="estrelar" id="estrelar"><b>Como foi sua compra?</b><div class="estrelas" role="group" aria-label="Estrelas">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-estrela="${n}" aria-pressed="false" aria-label="${n} ${n === 1 ? 'estrela' : 'estrelas'}">★</button>`).join('')}</div><textarea id="a-texto" maxlength="500" aria-label="Comentário" placeholder="Conte como foi (opcional)"></textarea><button class="botao" type="submit">Enviar avaliação</button><p class="nota-chat">Aparece no site e no Discord sem o seu nome.</p></form>`;
+    if (!avalia) $('#c-avaliar').innerHTML = '';
+    $('#escreve').classList.toggle('oculto', e.etapa === 'cancelado');
+    $('#c-erro').textContent = chat.erro; $('#c-erro').classList.toggle('oculto', !chat.erro);
+    if (noFim) papo.scrollTop = papo.scrollHeight;
+    if (!document.hidden && e.msgs.length) { chat.lidas = Math.max(chat.lidas, e.msgs.at(-1)[0]); mem.set('mayumi-lidas', chat.lidas); mostrarBotaoPedido(); }
+  }
+  async function buscarFoto(id) {
+    chat.fotos[id] = 'Carregando foto…';
+    const r = await chamar('midia', { id });
+    const lista = (r.midia || []).filter((m) => /^https:\/\/(cdn\.discordapp\.com|media\.discordapp\.net)\//.test(m.url));
+    chat.fotos[id] = lista.length ? lista.map((m) => m.tipo === 'image' ? `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m.url)}" alt="Foto enviada pela loja"></a>` : m.tipo === 'video' ? `<video src="${esc(m.url)}" controls preload="metadata"></video>` : `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.nome)}</a>`).join('') : 'Foto indisponível';
+    desenharChat(); const p = $('#papo'); p.querySelectorAll('img').forEach((i) => { i.onload = () => { p.scrollTop = p.scrollHeight; }; });
+  }
+
+  function telaChat(qual) { $('#ficha').classList.toggle('oculto', qual !== 'ficha'); $('#conversa').classList.toggle('oculto', qual !== 'conversa'); }
+  function abrirChat(qual = 'conversa') {
+    if (!$('#carrinho').classList.contains('oculto')) fechar();
+    if (!chatAberto()) chat.voltar = document.activeElement;
+    $('#chat').classList.remove('oculto'); document.body.classList.add('travado'); telaChat(qual);
+    if (qual === 'conversa') { desenharChat(); $('#papo').scrollTop = $('#papo').scrollHeight; atualizarChat(); }
+    $('#chat .sacola-topo button').focus();
+  }
+  function fecharChat() { $('#chat').classList.add('oculto'); document.body.classList.remove('travado'); chat.voltar?.focus?.({ preventScroll: true }); }
+  const itensDaSacola = () => linhas().map((l) => [l.x.nome, l.q]);
+  function limparSacola() { st.sacola = {}; mem.set('mayumi-sacola', {}); desenhar(); }
+
+  async function comprarPeloSite() {
+    if (chat.e && !encerrado()) {
+      if (chat.e.etapa === 'aberto') { abrirChat(); if (await agir('editar', { itens: itensDaSacola() })) limparSacola(); return; }
+      abrirChat(); chat.erro = 'Este pedido ainda está em andamento. Quando ele terminar, você faz outro. Se quiser incluir algo, escreva aqui.'; return desenharChat();
+    }
+    const js = new Set(linhas().map((l) => l.x.jogo)), ff = js.has('Free Fire'), rbx = js.has('Robux'), so = (n) => js.size === 1 && js.has(n);
+    $('#f-rotulo').textContent = so('Free Fire') ? 'Seu ID do Free Fire' : ff ? 'Seu usuário do Roblox e seu ID do Free Fire' : js.has('Streaming') || js.has('Outros') ? 'Usuário, ID ou contato para entrega' : 'Seu usuário do Roblox';
+    $('#f-ajuda').textContent = so('Free Fire') ? 'Só números. Fica no seu perfil do jogo.' : rbx ? 'O @usuário e o ID do jogo onde está o passe.' : ff ? 'Os dois, separados por traço.' : 'O @usuário, não o apelido.';
+    const ls = linhas(), n = ls.reduce((s, l) => s + l.q, 0);
+    $('#f-itens').textContent = n === 1 ? '1 item' : `${milhar(n)} itens`; $('#f-total').textContent = reais(ls.reduce((s, l) => s + somaDe(l), 0));
+    $('#f-nome').value ||= mem.get('mayumi-nome', ''); $('#f-erro').classList.add('oculto');
+    $('#c-titulo').textContent = 'Comprar pelo site'; abrirChat('ficha'); $('#f-nome').focus();
+  }
+  $('#ficha').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); if (chat.ocupado) return;
+    const erro = (t) => { $('#f-erro').textContent = t; $('#f-erro').classList.toggle('oculto', !t); };
+    const nome = $('#f-nome').value.trim(), destino = $('#f-destino').value.trim();
+    if (nome.length < 2) { erro('Escreva seu nome ou apelido.'); return $('#f-nome').focus(); }
+    if (destino.length < 3) { erro('Escreva seu usuário ou ID para a entrega.'); return $('#f-destino').focus(); }
+    // A mesma chave é reenviada se a internet falhar, para não abrir dois pedidos.
+    chat.tentativa ||= novaChave(); chat.ocupado = true; erro('');
+    $('#f-enviar').disabled = true; $('#f-enviar').textContent = 'Abrindo…';
+    const r = await chamar('criar', { nome, destino, obs: $('#f-obs').value.trim(), itens: itensDaSacola() }, chat.tentativa);
+    chat.ocupado = false; $('#f-enviar').disabled = false; $('#f-enviar').textContent = 'Abrir meu pedido';
+    if (!r.ok) return erro(r.erro || 'Não consegui abrir o pedido. Tente de novo.');
+    chat.chave = chat.tentativa; chat.tentativa = null; chat.lidas = 0; chat.fotos = {}; $('#papo').dataset.html = '';
+    mem.set('mayumi-pedido', chat.chave); mem.set('mayumi-nome', nome); $('#f-obs').value = '';
+    limparSacola(); telaChat('conversa'); receber(r); atualizarChat();
+  });
+  $('#escreve').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const c = $('#c-texto'), texto = c.value.trim(); if (!texto || chat.ocupado) return;
+    if (chat.rascunho?.texto !== texto) chat.rascunho = { texto, n: novaChave().slice(0, 16) };
+    if (await agir('mensagem', chat.rascunho)) { c.value = ''; chat.rascunho = null; $('#papo').scrollTop = $('#papo').scrollHeight; }
+    c.focus();
+  });
+  $('#c-texto').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && matchMedia('(pointer:fine)').matches) { ev.preventDefault(); $('#escreve').requestSubmit(); } });
+  $('#chat').addEventListener('submit', async (ev) => {
+    if (ev.target.id !== 'estrelar') return;
+    ev.preventDefault(); if (!chat.estrelas) { chat.erro = 'Toque nas estrelas para dar sua nota.'; return desenharChat(); }
+    await agir('avaliar', { estrelas: chat.estrelas, comentario: $('#a-texto').value.trim() });
+  });
+  async function copiar(b, texto) {
+    const antes = b.textContent;
+    try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = antes; }, 2500); } catch { window.prompt('Copie:', texto); }
+  }
+  function acaoDoChat(a, b) {
+    if (a === 'pagar') agir('pagar');
+    else if (a === 'trocar') { fecharChat(); chat.e.itens.forEach(([p, q]) => { const x = porNome[normal(p)]; if (x) st.sacola[x.chave] = Math.min(q, teto(x)); }); mem.set('mayumi-sacola', st.sacola); desenhar(); abrir(); }
+    else if (a === 'cancelar') { if (b.dataset.certeza) agir('cancelar'); else { b.dataset.certeza = 1; b.textContent = 'Toque de novo para cancelar'; setTimeout(() => { if (b.isConnected) { delete b.dataset.certeza; b.textContent = 'Cancelar pedido'; } }, 5000); } }
+    else if (a === 'novo') { chat.chave = chat.e = null; chat.estrelas = 0; mem.set('mayumi-pedido', null); mostrarBotaoPedido(); fecharChat(); $('#catalogo').scrollIntoView(); }
+  }
+  {
+    const m = location.hash.match(/^#pedido=([\w-]{32,64})$/);
+    if (m) { chat.chave = m[1]; chat.lidas = 0; chat.abrirAoCarregar = true; mem.set('mayumi-pedido', chat.chave); history.replaceState(null, '', location.pathname); }
   }
 
   document.addEventListener('click', (e) => {
@@ -595,13 +833,20 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     else if ('abrir' in d) abrir();
     else if ('fechar' in d) fechar();
     else if (b.id === 'finalizar') finalizar(b);
+    else if (b.id === 'comprar-site') comprarPeloSite();
+    else if ('chat' in d) abrirChat();
+    else if ('fechaChat' in d) fecharChat();
+    else if (d.acao) acaoDoChat(d.acao, b);
+    else if ('pix' in d) copiar(b, chat.e.pix.codigo);
+    else if (b.id === 'c-link') copiar(b, location.origin + location.pathname + '#pedido=' + chat.chave);
+    else if (d.estrela) { chat.estrelas = +d.estrela; document.querySelectorAll('[data-estrela]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.estrela <= chat.estrelas)); }
   });
   document.addEventListener('change', (e) => { if (e.target.dataset.qtd) por(e.target.dataset.qtd, +e.target.value); });
   document.addEventListener('keydown', (e) => {
-    if ($('#carrinho').classList.contains('oculto')) return;
-    if (e.key === 'Escape') return fechar();
+    if ($('#carrinho').classList.contains('oculto') && !chatAberto()) return;
+    if (e.key === 'Escape') return chatAberto() ? fecharChat() : fechar();
     if (e.key !== 'Tab') return;
-    const f = [...document.querySelectorAll('.sacola button:not(:disabled),.sacola a,.sacola input')].filter((x) => x.offsetParent);
+    const f = [...document.querySelectorAll('.sacola button:not(:disabled),.sacola a,.sacola input,.sacola textarea,.sacola summary')].filter((x) => x.offsetParent);
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   });
@@ -614,17 +859,18 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
       const r = await fetch('loja.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const novo = await r.text();
-      if (novo === texto || document.activeElement?.dataset?.qtd) return;
+      if (novo === texto) return conferirChat();
+      if (document.activeElement?.dataset?.qtd) return;
       const dados = JSON.parse(novo);
       if (dados.versao !== 2 || !Array.isArray(dados.produtos)) throw new Error('formato');
-      loja = dados; texto = novo; montar(); desenhar(); desenharLoja();
+      loja = dados; texto = novo; montar(); desenhar(); desenharLoja(); conferirChat().then(() => { if (chat.abrirAoCarregar && chat.base) { chat.abrirAoCarregar = false; chamar('ver').then((r) => { if (receber(r)) abrirChat(); }); } });
     } catch {
       if (!loja) $('#lista').innerHTML = '<div class="nada"><h3>O catálogo não abriu</h3><p>Verifique sua internet e atualize a página, ou veja os produtos no Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a></div>';
     }
   }
   desenharSacola(); carregar();
   setInterval(() => { if (!document.hidden) { carregar(); desenharHorario(); } }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { carregar(); atualizarChat(); } });
 })();
 </script>
 </body>
