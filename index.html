@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayumi Store: itens de Roblox, Robux e Free Fire</title>
-<meta name="description" content="Murder Mystery 2, Adopt Me, Robux e diamantes de Free Fire. Monte o pedido aqui, pague com Pix e receba com acompanhamento pelo site ou pelo Discord.">
+<title>Mayumi Store: itens de Roblox e Free Fire no Pix</title>
+<meta name="description" content="Itens de Murder Mystery 2, Adopt Me e Free Fire com entrega acompanhada. Monte o pedido aqui, pague com Pix e receba com acompanhamento pelo site ou pelo Discord.">
 <meta property="og:title" content="Mayumi Store">
-<meta property="og:description" content="Itens de Roblox, Robux e Free Fire com Pix automático.">
+<meta property="og:description" content="Itens de Roblox e Free Fire com Pix automático.">
 <meta property="og:image" content="https://mayumi-store.github.io/mayumi-store/img/compartilhar.webp">
 <meta name="theme-color" content="#241024">
 <link rel="icon" href="img/logo.webp">
@@ -146,6 +146,14 @@ button:disabled{cursor:not-allowed}
 .item b{display:block;font-weight:600;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .item small{display:block;font-size:15px;color:var(--lilas)}
 .item small.pouco{color:var(--ouro)}
+.item img.simbolo{padding:7px;background:radial-gradient(circle,var(--luz),transparent 78%)}
+.etiqueta{display:inline-block!important;margin-left:8px;padding:1px 8px;border-radius:4px;background:var(--jade);color:#0f3522!important;font:700 13px/1.5 "Source Sans 3",sans-serif;vertical-align:2px}
+.selo.novo{background:var(--jade);color:#0f3522}
+.avise{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid var(--fio);border-radius:6px;color:var(--marfim);font-size:16px;font-weight:600;text-decoration:none}
+.avise:hover{border-color:var(--cetim)}
+.item .avise{width:112px}.carta .avise{width:100%}
+.esgotados{margin-top:26px;border-top:1px solid var(--fio)}
+.esgotados summary{padding:14px 0;font-weight:600;color:var(--lilas);cursor:pointer}
 .preco{text-align:right;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .preco s{display:block;font-size:15px;font-weight:400;color:var(--lilas)}
 .preco.oferta{color:var(--ouro)}
@@ -305,7 +313,7 @@ body{padding-bottom:76px}
 .vitrine h2,.compra h2,.clientes h2,.duvidas h2{font-size:34px}
 .secoes{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
 .secoes button{flex:none}
-.item,.item.com-foto{gap:12px}
+.item,.item.com-foto{grid-template-columns:46px minmax(0,1fr) 112px;gap:2px 12px;padding:10px 0}.item img{width:46px;height:46px;grid-row:span 2}.item>div:not(.preco):not(.passo-q){align-self:end}.item .preco{grid-column:2;grid-row:2;align-self:start;text-align:left}.item>:last-child{grid-column:3;grid-row:1/3;align-self:center}
 .faixa{padding-top:44px}.faixa h2{font-size:34px}
 .topo .aberto{display:none}.capa .aberto:not(.oculto){display:flex;margin-top:14px}
 .controles{flex-wrap:nowrap;width:100%;justify-content:space-between}.ordem{font-size:0;gap:0}.ordem select{font-size:16px}
@@ -332,7 +340,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a>
 <nav class="menu" aria-label="Seções"><a href="#jogos-capas">Jogos</a><a href="#como-comprar">Como comprar</a><a href="#clientes">Avaliações</a></nav>
 <span class="aberto oculto"></span>
-<label class="busca"><span class="so-leitor">Buscar no catálogo</span><input id="busca" type="search" placeholder="Buscar item, ex.: Icewing" autocomplete="off"></label>
+<label class="busca"><span class="so-leitor">Buscar no catálogo</span><input id="busca" type="search" placeholder="Buscar item" autocomplete="off"></label>
 <button class="abre-carrinho" type="button" data-abrir><span id="topo-total">Sacola</span></button>
 </div></header>
 
@@ -343,7 +351,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <div class="folha">
 <img class="capa-arte" src="img/capa.webp" alt="" width="702" height="724">
 <div class="capa-texto">
-<h1>Itens de Roblox, Robux e Free Fire no Pix</h1>
+<h1 id="chamada">Itens de Roblox e Free Fire no Pix</h1>
 <p>Escolha, pague no Pix e combine a entrega no chat com a gente. Também dá para comprar pelo Discord.</p>
 <div class="capa-acoes"><a class="botao" href="#catalogo">Ver catálogo</a><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Entrar no Discord</a></div>
 <a class="capa-nota oculto" id="capa-nota" href="#clientes"></a>
@@ -398,10 +406,10 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 <section class="duvidas" id="duvidas"><div class="folha">
 <div class="lado"><h2>Dúvidas</h2><p>Não achou a resposta? Se já tem um pedido, pergunte no chat dele. Se não, use o canal de dúvidas do Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Abrir o Discord</a></div>
 <div>
-<details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Robux por Gamepass segue também o prazo do Roblox.</p></details>
+<details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento.<span class="so-robux oculto"> Robux por Gamepass segue também o prazo do Roblox.</span></p></details>
 <details class="oculto" id="d-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
 <details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no chat do pedido ou no seu ticket.</p></details>
-<details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. Para Robux, seu @usuário e o ID do jogo onde está o passe. Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
+<details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. <span class="so-robux oculto">Para Robux, seu @usuário e o ID do jogo onde está o passe. </span>Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
 <details><summary>Preciso ter conta no Discord?</summary><p>Não. Você pode comprar, pagar e falar com a gente pelo chat do site. Guarde o link do pedido para voltar à conversa em outro aparelho.</p></details>
 <details><summary>Como recebo itens do Adopt Me?</summary><p>Por troca dentro do jogo. Cada troca leva até 18 itens.</p></details>
 <details><summary>Tem desconto comprando mais?</summary><p id="d-desconto">Os itens com desconto por quantidade mostram isso no próprio cartão.</p></details>
@@ -411,7 +419,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
 </main>
 
 <footer><div class="folha">
-<div><a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a><p>Itens de Roblox, Robux e Free Fire com atendimento no site e no Discord.</p></div>
+<div><a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="42" height="42">Mayumi Store</a><p><span id="rodape-itens">Itens de Roblox e Free Fire</span> com atendimento no site e no Discord.</p></div>
 <nav aria-label="Loja"><h3>Loja</h3><a href="#jogos-capas">Jogos</a><a href="#como-comprar">Como comprar</a><a href="#clientes">Avaliações</a><a href="#duvidas">Dúvidas</a></nav>
 <nav aria-label="Redes"><h3>Redes</h3><a href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@mayumi_01oficial" target="_blank" rel="noopener">TikTok</a><span>GGMAX: Mayumi_01</span></nav>
 <div><h3>Atendimento</h3><p id="rodape-horario">Pelo site e pelo Discord</p></div>
@@ -501,6 +509,7 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     itens = loja.produtos.flatMap((p) => p.variacoes.map((v) => ({
       nome: v.nome, titulo: p.vendedor ? v.nome.replace(` (${p.vendedor})`, '') : v.nome, vendedor: p.vendedor || '', chave: normal(v.nome), preco: v.preco, de: v.de, desconto: !!v.desconto, estoque: v.estoque,
       nota: v.obs || p.detalhe || '', foto: v.foto || (FOTOS.find(([r]) => r.test(p.vendedor ? v.nome.replace(` (${p.vendedor})`, '') : v.nome)) || [])[1],
+      novo: !!v.novo,
       jogo: p.categoria === 'roblox' ? p.jogo : NOMES[p.categoria] || 'Outros',
       secao: p.secao || (p.categoria !== 'roblox' && p.jogo !== NOMES[p.categoria] ? p.jogo : '')
     })));
@@ -514,6 +523,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   // "Passe de janeiro" esgotado antes de janeiro ainda vai chegar.
   const MESES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const semEstoque = (x) => { const m = MESES.findIndex((n) => x.chave.includes('passe de ' + n)); return m >= 0 && m === (new Date().getMonth() + 1) % 12 ? 'Em breve' : 'Esgotado'; };
+  // Esgotado leva ao canal onde o bot marca a pessoa quando o item voltar.
+  const semItem = (x) => semEstoque(x) === 'Em breve' ? '<span class="fim">Em breve</span>' : `<a class="avise" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener" aria-label="Pedir aviso de ${esc(x.titulo)} no Discord">Avise-me</a>`;
   const linhas = () => Object.entries(st.sacola).map(([k, q]) => ({ x: porNome[k], k, q })).filter((l) => l.x && tem(l.x)).map((l) => ({ ...l, q: Math.min(l.q, teto(l.x)) }));
 
   function por(k, q) {
@@ -535,12 +546,12 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
   }
   function cartao(x, onde) {
     const { ha, pouco, est } = estado(x), [img, luz] = arte(x);
-    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.titulo)}</b>${x.vendedor ? `<small class="vende">Vendido por ${esc(x.vendedor)}</small>` : ''}<small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha && convite(x, st.sacola[x.chave] || 0) ? `<small class="leve">${convite(x, st.sacola[x.chave] || 0)}</small>` : ha && pctDe(x, st.sacola[x.chave] || 0) ? `<small class="leve">${pctDe(x, st.sacola[x.chave])}% off aplicado</small>` : ''}${ha ? controle(x, onde || 'c') : `<span class="fim">${semEstoque(x)}</span>`}</div></li>`;
+    return `<li class="carta${ha ? '' : ' acabou'}"><div class="quadro${x.foto ? ' foto' : ''}" style="--luz:${luz}"><img src="${esc(x.foto || `img/e-${img}.webp`)}" alt="" loading="lazy">${x.de && ha ? `<span class="selo oferta">${Math.round((1 - x.preco / x.de) * 100)}% off</span>` : x.novo && ha ? '<span class="selo novo">Novo</span>' : st.busca || onde === 'd' ? `<span class="selo">${esc(x.jogo)}</span>` : ''}</div><div class="carta-corpo"><b>${esc(x.titulo)}</b>${x.vendedor ? `<small class="vende">Vendido por ${esc(x.vendedor)}</small>` : ''}<small${pouco ? ' class="pouco"' : ''}>${esc([x.nota, est].filter(Boolean).join(', ') || ' ')}</small><div class="valor">${reais(x.preco)}${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}</div>${ha && convite(x, st.sacola[x.chave] || 0) ? `<small class="leve">${convite(x, st.sacola[x.chave] || 0)}</small>` : ha && pctDe(x, st.sacola[x.chave] || 0) ? `<small class="leve">${pctDe(x, st.sacola[x.chave])}% off aplicado</small>` : ''}${ha ? controle(x, onde || 'c') : semItem(x)}</div></li>`;
   }
   function linha(x) {
     const { ha, pouco, est } = estado(x);
     const sub = [x.vendedor ? 'Vendido por ' + x.vendedor : '', x.nota, st.busca ? x.jogo : '', est].filter(Boolean).join(', ');
-    return `<li class="item${ha ? '' : ' acabou'}${x.foto ? ' com-foto' : ''}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" width="56" height="56">` : ''}<div><b>${esc(x.titulo)}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : `<span class="fim">${semEstoque(x)}</span>`}</li>`;
+    return `<li class="item${ha ? '' : ' acabou'} com-foto"><img src="${esc(x.foto || `img/e-${arte(x)[0]}.webp`)}"${x.foto ? '' : ` class="simbolo" style="--luz:${arte(x)[1]}"`} alt="" loading="lazy" width="56" height="56"><div><b>${esc(x.titulo)}${x.novo && ha ? '<small class="etiqueta">Novo</small>' : ''}</b>${sub ? `<small${pouco ? ' class="pouco"' : ''}>${esc(sub)}</small>` : ''}</div><div class="preco${x.de && ha ? ' oferta' : ''}">${x.de && ha ? `<s>${reais(x.de)}</s>` : ''}${reais(x.preco)}</div>${ha ? controle(x, 'c') : semItem(x)}</li>`;
   }
 
   function desenharVitrine() {
@@ -558,6 +569,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     if (!secoes.includes(st.secao)) st.secao = '';
     $('#secoes').innerHTML = secoes.length > 1 ? ['', ...secoes].map((s) => `<button type="button" data-secao="${esc(s)}" data-foco="s${esc(s)}" aria-pressed="${s === st.secao}">${esc(s || 'Todas')}</button>`).join('') : '';
     if (st.secao) lista = lista.filter((x) => x.secao === st.secao);
+    const acabaram = busca ? [] : lista.filter((x) => !tem(x)), aberto = $('.esgotados')?.open;
+    if (acabaram.length && acabaram.length < lista.length) lista = lista.filter(tem); else acabaram.length = 0;
     if (!lista.length) {
       $('#lista').innerHTML = `<div class="nada"><h3>${busca ? 'Nenhum item com esse nome' : 'Catálogo em atualização'}</h3><p>${busca ? 'Confira a escrita ou peça o item no Discord. A gente avisa quando chegar.' : 'Volte em instantes ou veja os produtos no Discord.'}</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Pedir no Discord</a></div>`;
       return;
@@ -567,13 +580,15 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     const cabe = innerWidth < 761 ? 6 : 8;
     const bloco = (l, s = '') => {
       l = arruma(l);
-      if (st.modo === 'lista') return `<ul class="itens">${l.map(linha).join('')}</ul>`;
+      // Seção inteira sem foto vira lista: repetir o mesmo desenho em cartões grandes só faz rolar mais.
+      if (st.modo === 'lista' || (l.length > 3 && l.every((x) => !x.foto))) return `<ul class="itens">${l.map(linha).join('')}</ul>`;
       const id = st.jogo + '|' + s, corta = l.length > cabe + 2 && !st.secao && !busca && !st.abertas[id];
       return `<ul class="grade">${(corta ? l.slice(0, cabe) : l).map((x) => cartao(x)).join('')}</ul>${corta ? `<button type="button" class="mais" data-abre="${esc(id)}">Ver todos os ${l.length}${s ? ' de ' + esc(s) : ''}</button>` : ''}`;
     };
     document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === st.modo));
     $('#lista').innerHTML = !cmp && !st.secao && secoes.length > 1
       ? ['', ...secoes].map((s) => { const l = lista.filter((x) => x.secao === s); return l.length ? (s ? `<h3>${esc(s)}</h3>` : '') + bloco(l, s) : ''; }).join('') : bloco(lista);
+    if (acabaram.length) $('#lista').insertAdjacentHTML('beforeend', `<details class="esgotados"${aberto ? ' open' : ''}><summary>${acabaram.length === 1 ? '1 item esgotado' : acabaram.length + ' itens esgotados'}</summary><ul class="itens">${acabaram.map(linha).join('')}</ul></details>`);
   }
 
   function desenharDestaques() {
@@ -582,7 +597,10 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     // Sem vendas suficientes, a seção não se chama "Mais vendidos".
     const extras = itens.filter((x) => tem(x) && !vendidos.includes(x) && (x.de || x.foto));
     const amostra = [...new Set(itens.map((x) => x.jogo + x.secao))].map((g) => itens.find((x) => x.jogo + x.secao === g && tem(x))).filter((x) => x && !vendidos.includes(x) && !extras.includes(x));
-    const l = (real ? vendidos : [...vendidos, ...extras, ...amostra]).slice(0, 10);
+    // Alterna os jogos, para a vitrine não ficar com um só.
+    const alterna = (v) => { const g = {}; v.forEach((x) => (g[x.jogo] ??= []).push(x)); const r = []; for (let i = 0; r.length < v.length; i++) Object.values(g).forEach((y) => y[i] && r.push(y[i])); return r; };
+    const novos = itens.filter((x) => tem(x) && x.novo && !vendidos.includes(x));
+    const l = (real ? vendidos : [...new Set([...vendidos, ...novos.slice(0, 4), ...alterna([...extras, ...amostra])])]).slice(0, 10);
     $('#destaques').classList.toggle('oculto', l.length < 3);
     $('#destaques-titulo').textContent = real ? 'Mais vendidos' : 'Destaques da loja';
     const t = $('#trilho-destaques'), onde = t.scrollLeft; t.innerHTML = l.map((x) => cartao(x, 'd').replace('<li ', '<div ').replace(/<\/li>$/, '</div>')).join(''); t.scrollLeft = onde;
@@ -617,8 +635,26 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     $('#comprar-site').textContent = chat.e?.etapa === 'aberto' ? 'Atualizar meu pedido' : 'Comprar pelo site';
   }
 
+  // A chamada cita só o que tem à venda agora.
+  function desenharChamada() {
+    const ha = (f) => itens.some((x) => tem(x) && f(x.jogo)), roblox = loja.jogosRoblox || [];
+    const nomes = [ha((j) => roblox.includes(j) || j === 'Adicionais') && 'Roblox', ha((j) => j === 'Robux') && 'Robux', ha((j) => j === 'Free Fire') && 'Free Fire'].filter(Boolean);
+    if (!nomes.length) return;
+    const t = 'Itens de ' + (nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes.at(-1) : nomes[0]);
+    $('#chamada').textContent = t + ' no Pix'; $('#rodape-itens').textContent = t;
+    document.querySelectorAll('.so-robux').forEach((e) => e.classList.toggle('oculto', !nomes.includes('Robux')));
+    const ex = itens.filter((x) => tem(x) && x.titulo.length < 16).sort((a, b) => b.preco - a.preco)[0];
+    if (ex) $('#busca').placeholder = 'Buscar item, ex.: ' + ex.titulo;
+  }
+  // Link direto para um jogo: .../#adopt-me
+  const apelido = (j) => normal(j).replace(/[^a-z0-9]+/g, '-');
+  function abrirPeloLink() {
+    const j = [...new Set(itens.map((x) => x.jogo))].find((x) => '#' + apelido(x) === location.hash);
+    if (j) { st.jogo = j; st.secao = ''; desenhar(); $('#catalogo').scrollIntoView(); }
+  }
+
   function desenharLoja() {
-    desenharCapas(); desenharHorario();
+    desenharCapas(); desenharHorario(); desenharChamada();
     const p = itens.find((x) => x.de && tem(x));
     $('#promo').classList.toggle('oculto', !p);
     if (p) $('#promo').innerHTML = `<div class="folha"><strong>${esc(p.nome)} por ${reais(p.preco)}</strong><span>Antes <s>${reais(p.de)}</s>${p.estoque > 0 ? `. Restam ${milhar(p.estoque)}.` : '.'}</span><button type="button" data-ver="${esc(p.jogo)}">Aproveitar</button></div>`;
@@ -825,8 +861,8 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
     else if (d.mais) por(d.mais, q(d.mais) + 1);
     else if (d.menos) por(d.menos, q(d.menos) - 1);
     else if (d.tira) por(d.tira, 0);
-    else if (d.jogo) { st.jogo = d.jogo; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); irAoCatalogo(); }
-    else if (d.ver) { st.jogo = d.ver; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); $('#catalogo').scrollIntoView(); }
+    else if (d.jogo) { st.jogo = d.jogo; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); irAoCatalogo(); history.replaceState(null, '', '#' + apelido(d.jogo)); }
+    else if (d.ver) { st.jogo = d.ver; st.secao = ''; st.busca = ''; $('#busca').value = ''; desenhar(); $('#catalogo').scrollIntoView(); history.replaceState(null, '', '#' + apelido(d.ver)); }
     else if (d.abre) { st.abertas[d.abre] = 1; desenhar(); }
     else if (d.modo) { st.modo = d.modo; mem.set('mayumi-modo', d.modo); desenhar(); }
     else if (d.rola) { const t = $('#' + d.rola); t.scrollBy({ left: d.lado * t.clientWidth * .8, behavior: 'smooth' }); }
@@ -864,12 +900,13 @@ body:not(.com-itens){padding-bottom:0}body:not(.com-itens) .barra{display:none}
       if (document.activeElement?.dataset?.qtd) return;
       const dados = JSON.parse(novo);
       if (dados.versao !== 2 || !Array.isArray(dados.produtos)) throw new Error('formato');
-      loja = dados; texto = novo; montar(); desenhar(); desenharLoja(); conferirChat().then(() => { if (chat.abrirAoCarregar && chat.base) { chat.abrirAoCarregar = false; chamar('ver').then((r) => { if (receber(r)) abrirChat(); }); } });
+      const primeira = !loja; loja = dados; texto = novo; montar(); desenhar(); desenharLoja(); if (primeira) abrirPeloLink(); conferirChat().then(() => { if (chat.abrirAoCarregar && chat.base) { chat.abrirAoCarregar = false; chamar('ver').then((r) => { if (receber(r)) abrirChat(); }); } });
     } catch {
       if (!loja) $('#lista').innerHTML = '<div class="nada"><h3>O catálogo não abriu</h3><p>Verifique sua internet e atualize a página, ou veja os produtos no Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8">Abrir o Discord</a></div>';
     }
   }
   desenharSacola(); carregar();
+  addEventListener('hashchange', () => { if (loja) abrirPeloLink(); });
   setInterval(() => { if (!document.hidden) { carregar(); desenharHorario(); } }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { carregar(); atualizarChat(); } });
 })();
