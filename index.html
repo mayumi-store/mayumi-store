@@ -786,7 +786,7 @@ footer{background:#08030f;border-top:0}footer .marca{font-size:26px}
 <section class="duvidas" id="duvidas"><div class="folha">
 <div class="lado"><h2>Dúvidas</h2><p>Não achou a resposta? Se já tem um pedido, pergunte no chat dele. Se não, use o canal de dúvidas do Discord.</p><a class="botao fio" href="https://discord.gg/9Wy7Bk85U8" target="_blank" rel="noopener">Abrir o Discord</a></div>
 <div>
-<details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento.<span class="so-robux oculto"> Robux por Gamepass segue também o prazo do Roblox.</span></p></details>
+<details open><summary>Quanto tempo demora a entrega?</summary><p>Até 24 horas depois do Pix confirmado, dentro do horário de atendimento. Seguidores de Free Fire caem aos poucos, em cerca de 2 dias.<span class="so-robux oculto"> Robux por Gamepass segue também o prazo do Roblox.</span></p></details>
 <details class="oculto" id="d-horario"><summary>Qual é o horário de atendimento?</summary><p id="horario"></p></details>
 <details><summary>E se o item não for entregue?</summary><p>Devolvemos o valor se o item não chegar no prazo, vier errado ou acabar o estoque. Peça no chat do pedido ou no seu ticket.</p></details>
 <details><summary>O que preciso informar para receber?</summary><p>Para itens de Roblox, seu @usuário. <span class="so-robux oculto">Para Robux, seu @usuário e o ID do jogo onde está o passe. </span>Para Free Fire, o ID do jogador. Nunca pedimos a senha da sua conta do jogo.</p></details>
@@ -891,7 +891,7 @@ footer{background:#08030f;border-top:0}footer .marca{font-size:26px}
   const normal = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const milhar = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-  const FOTOS = [[/^ovo de cristal$/i, 'img/ovo-cristal.webp'], [/^snow globe box$/i, 'img/p-snow-globe.webp'], [/^haetyphoon friend$/i, 'img/p-haetyphoon.webp'], [/^urso da neve\b/i, 'img/p-urso.webp'], [/^morsa das neves\b/i, 'img/p-morsa.webp'], [/^biscoito nevado$/i, 'img/p-biscoito.webp'], [/^raposa da neve$/i, 'img/p-raposa.webp'], [/^alma chiclete\b/i, 'img/p-chiclete.webp'], [/^dragão gato de rua\b/i, 'img/p-gato.webp'], [/^cocatriz\b/i, 'img/p-cocatriz.webp'], [/^dragão rena\b/i, 'img/p-rena.webp'], [/^aurelicorn\b/i, 'img/p-aurelicorn.webp']];
+  const FOTOS = [[/^ovo de cristal$/i, 'img/ovo-cristal.webp'], [/^snow globe box$/i, 'img/p-snow-globe.webp'], [/^haetyphoon friend$/i, 'img/p-haetyphoon.webp'], [/^urso da neve\b/i, 'img/p-urso.webp'], [/^morsa das neves\b/i, 'img/p-morsa.webp'], [/^biscoito nevado$/i, 'img/p-biscoito.webp'], [/^raposa da neve$/i, 'img/p-raposa.webp'], [/^alma chiclete\b/i, 'img/p-chiclete.webp'], [/^dragão gato de rua\b/i, 'img/p-gato.webp'], [/^cocatriz\b/i, 'img/p-cocatriz.webp'], [/^dragão rena\b/i, 'img/p-rena.webp'], [/^aurelicorn\b/i, 'img/p-aurelicorn.webp'], [/seguidores/i, 'img/p-seguidores.webp']];
   // Item sem foto usa o símbolo da seção: [imagem, cor da luz].
   const ARTES = { ancient: ['ancient', '#8a5a22'], chroma: ['chroma', '#4b4f9a'], godly: ['godly', '#8d2a66'], set: ['set', '#5f3a94'] };
   const LANTERNAS = { 'Murder Mystery 2': 'e-set', 'Adopt Me': 'p-rena', Robux: 'e-moedas', 'Free Fire': 'e-gemas' };
@@ -962,7 +962,7 @@ footer{background:#08030f;border-top:0}footer .marca{font-size:26px}
     return m && m[1] ? [...m[1]].map((c) => ({ N: 'Neon', M: 'Mega Neon', F: 'Voa', R: 'Montável' }[c])) : [];
   }
   const figura = (x) => x.foto || `img/e-${arte(x)[0]}.webp`;
-  const entrega = (x) => x.vendedor ? `Entregue por ${x.vendedor}, da equipe. A conversa acontece no chat do pedido.` : { 'Adopt Me': 'Por troca dentro do Adopt Me. Você informa seu @usuário do Roblox e a Mayumi combina a hora no chat.', 'Murder Mystery 2': 'Por troca dentro do Murder Mystery 2. Você informa seu @usuário do Roblox e a Mayumi combina a hora no chat.', 'Free Fire': 'Direto na sua conta, só com o ID do jogador.', Robux: 'Pela compra do seu Gamepass. Segue também o prazo do Roblox.' }[x.jogo] || 'A Mayumi combina tudo com você no chat do pedido.';
+  const entrega = (x) => !x.vendedor && /seguidores/i.test(x.nome) ? 'Na sua conta, com o ID do jogador. Os seguidores não chegam todos de uma vez.' : x.vendedor ? `Entregue por ${x.vendedor}, da equipe. A conversa acontece no chat do pedido.` : { 'Adopt Me': 'Por troca dentro do Adopt Me. Você informa seu @usuário do Roblox e a Mayumi combina a hora no chat.', 'Murder Mystery 2': 'Por troca dentro do Murder Mystery 2. Você informa seu @usuário do Roblox e a Mayumi combina a hora no chat.', 'Free Fire': 'Direto na sua conta, só com o ID do jogador.', Robux: 'Pela compra do seu Gamepass. Segue também o prazo do Roblox.' }[x.jogo] || 'A Mayumi combina tudo com você no chat do pedido.';
   function desenharItem() {
     const x = st.item && porNome[st.item.chave]; if (!x || $('#item').classList.contains('oculto')) return;
     const { ha, pouco, est } = estado(x), k = esc(x.chave), falta = (loja.minimo || 0) - x.preco;
