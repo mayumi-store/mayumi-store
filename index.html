@@ -894,9 +894,9 @@ footer{background:#08030f;border-top:0}footer .marca{font-size:26px}
   const FOTOS = [[/^ovo de cristal$/i, 'img/ovo-cristal.webp'], [/^snow globe box$/i, 'img/p-snow-globe.webp'], [/^haetyphoon friend$/i, 'img/p-haetyphoon.webp'], [/^urso da neve\b/i, 'img/p-urso.webp'], [/^morsa das neves\b/i, 'img/p-morsa.webp'], [/^biscoito nevado$/i, 'img/p-biscoito.webp'], [/^raposa da neve$/i, 'img/p-raposa.webp'], [/^alma chiclete\b/i, 'img/p-chiclete.webp'], [/^dragão gato de rua\b/i, 'img/p-gato.webp'], [/^cocatriz\b/i, 'img/p-cocatriz.webp'], [/^dragão rena\b/i, 'img/p-rena.webp'], [/^aurelicorn\b/i, 'img/p-aurelicorn.webp'], [/seguidores/i, 'img/p-seguidores.webp']];
   // Item sem foto usa o símbolo da seção: [imagem, cor da luz].
   const ARTES = { ancient: ['ancient', '#8a5a22'], chroma: ['chroma', '#4b4f9a'], godly: ['godly', '#8d2a66'], set: ['set', '#5f3a94'] };
-  const LANTERNAS = { 'Murder Mystery 2': 'e-set', 'Adopt Me': 'p-rena', Robux: 'e-moedas', 'Free Fire': 'e-gemas' };
+  const LANTERNAS = { 'Murder Mystery 2': 'e-set', 'Adopt Me': 'p-rena', Robux: 'e-robux', 'Free Fire': 'e-gemas' };
   function arte(x) {
-    if (x.jogo === 'Robux') return ['moedas', '#7d5620'];
+    if (x.jogo === 'Robux') return ['robux', '#5b2f9e'];
     if (x.jogo === 'Free Fire') return /diamante/i.test(x.nome) ? ['gemas', '#285f96'] : ['presente', '#7b2f6b'];
     if (x.jogo === 'Adopt Me') return ['pata', '#7a3f80'];
     if (x.jogo === 'Murder Mystery 2') { const s = normal(x.secao + ' ' + x.nome); return (Object.entries(ARTES).find(([k]) => s.includes(k)) || [0, ['adaga', '#5a3a72']])[1]; }
